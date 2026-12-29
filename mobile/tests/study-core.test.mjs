@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../native/android-study-core.js';
-const c=globalThis.BilvionStudyCore;
+const c=globalThis.LernyvaStudyCore;
 const today='2026-12-17';
 const goal={title:'Pediatri',date:'2027-01-20',budget:75,topics:['Yenidoğan','Solunum','Yenidoğan','Hematoloji','Endokrin']};
 test('roadmap validates, deduplicates and allocates within time budget',()=>{

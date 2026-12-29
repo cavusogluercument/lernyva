@@ -1,4 +1,4 @@
-# BILVION Focus — ortak AI geçidi (16.0.0)
+# Lernyva — ortak AI geçidi (16.0.0)
 Kullanıcıdan OpenAI anahtarı alınmaz. API anahtarı yalnızca Cloudflare Worker secret olarak tutulur. Android APK içine yalnız geçidin herkese açık HTTPS origin'i girer. Mevcut özel PWA erişim kuralları değişmez.
 
 ## Önkoşullar
@@ -8,7 +8,7 @@ Kullanıcıdan OpenAI anahtarı alınmaz. API anahtarı yalnızca Cloudflare Wor
 
 ## Cloudflare hazırlığı (repo kökünde PowerShell)
 1. `npx wrangler login` (tarayıcıda hesabını onayla).
-2. `npx wrangler d1 create bilvion-ai-quota` komutunun verdiği database_id'yi al.
+2. `npx wrangler d1 create lernyva-ai-quota` komutunun verdiği database_id'yi al.
 3. `Copy-Item wrangler.mobile-ai.example.jsonc wrangler.mobile-ai.local.jsonc` ve **yalnız** yerel kopyada database_id'yi değiştir. Rate limit namespace hesabında benzersiz olmalı. DAILY_LIMIT ilk aşamada 100 toplam istek/gün; UTC günü, her IP için üç istek/dakika yaklaşık sınır. Bu değer bir para bütçesi değildir; hata/filtrelenen istek de kota tüketebilir. AI_ENABLED ve AI_VISION_ENABLED ilk aşamada false.
 4. `npx wrangler d1 migrations apply AI_QUOTA --remote --config wrangler.mobile-ai.local.jsonc`
 5. `npx wrangler deploy --config wrangler.mobile-ai.local.jsonc`
@@ -16,7 +16,7 @@ Kullanıcıdan OpenAI anahtarı alınmaz. API anahtarı yalnızca Cloudflare Wor
 7. Güvenlik ve veri beyanı tamamlandıktan sonra **yerel** kopyada AI_ENABLED true yap ve deploy et. Saniyelik/dakikalık hız sınırları, D1 global günlük rezervasyon ve OpenAI proje harcama takibini ayrı yönet. Public erişim kötüye kullanımı kotayı tüketebilir. Gerekirse AI_ENABLED false ile kapat.
 8. Worker'ın verdiği HTTPS origin'i al. Android derlemesinde:
    ```powershell
-   $env:BILVION_AI_GATEWAY = "https://GERCEK-WORKER-ADRESIN.workers.dev"
+   $env:LERNYVA_AI_GATEWAY = "https://GERCEK-WORKER-ADRESIN.workers.dev"
    cd mobile
    npm ci
    npm run android:both

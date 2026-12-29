@@ -144,5 +144,5 @@
   const topicBreakdown=[...byTopic.values()].map(group=>({...group,accuracy:Math.round(group.correct/group.questions*100),status:group.questions<5?'insufficient':group.correct/group.questions<threshold/100?'needs-review':'practiced'})).sort((a,b)=>(a.status==='needs-review'?-1:b.status==='needs-review'?1:a.accuracy-b.accuracy)||b.questions-a.questions||a.topic.localeCompare(b.topic,'tr'));
   return {start,today,focusMinutes,focusSessions:validSessions.length,activeDays,questions:rows.length,correct,wrong,blank,accuracy:rows.length?Math.round(correct/rows.length*100):null,measuredTopics:new Set(rows.map(q=>q.topic).filter(Boolean)).size,sampleStatus:rows.length<5?'insufficient':'measured',topicBreakdown};
  }
- const api=Object.freeze({dateKey,dateFrom,delta,addDays,normalize,plan,rate,revise,evidence,diagnostic,topicKey,weeklyReport,smartReviewPlan,missedQuestionQueue,spacedRecall});g.BilvionStudyCore=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+ const api=Object.freeze({dateKey,dateFrom,delta,addDays,normalize,plan,rate,revise,evidence,diagnostic,topicKey,weeklyReport,smartReviewPlan,missedQuestionQueue,spacedRecall});g.LernyvaStudyCore=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(globalThis);

@@ -1,4 +1,4 @@
-# BILVION Focus 1.7.0 — Sade menü ve Android QA
+# Lernyva 1.7.0 — Sade menü ve Android QA
 **16 Aralık 2026**
 
 ## 1.6.0 gerçek emülatör görüntüleri

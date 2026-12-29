@@ -1,4 +1,4 @@
-# BILVION Focus 32.0.0-rc.1: local QA
+# Lernyva 32.0.0-rc.1: local QA
 
 == academic-v10.mjs ==
 PASS table heuristic, adaptive exam topic/difficulty/uniqueness, AI source-evidence verification

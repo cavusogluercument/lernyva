@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
-const ctx={TextEncoder,Date};vm.createContext(ctx);vm.runInContext(fs.readFileSync('web/ultra-core.js','utf8'),ctx);const U=ctx.BILVIONUltra;
+const ctx={TextEncoder,Date};vm.createContext(ctx);vm.runInContext(fs.readFileSync('web/ultra-core.js','utf8'),ctx);const U=ctx.LERNYVAUltra;
 const day='2026-12-15',opts={date:day,today:'2026-12-14',start:'09:00',window:120,breakLength:5,currentMinute:720,mode:'balanced'};
 const items=[{id:'r',kind:'review',title:'Yenidoğan',priority:90,duration:20},{id:'g',kind:'curriculum',title:'Büyüme',priority:80,duration:30},{id:'o',kind:'oral',title:'Sözlü',priority:40,duration:15},{id:'g',kind:'curriculum',title:'Duplicate',priority:150,duration:5}];
 assert.equal(U.rank(items).length,3);assert.equal(U.rank(items,'oral')[0].kind,'oral');assert.equal(U.daysUntil('2026-12-14','2027-01-20'),37);assert.equal(U.dateMinute('2026-02-30'),null);assert.equal(U.timeMinute('24:00'),null);

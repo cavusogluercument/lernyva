@@ -1,4 +1,4 @@
-# BILVION Focus hybrid AI — v26
+# Lernyva hybrid AI — v26
 The private web/PWA now has a separate on-device text inference provider with a bundled, pinned WebLLM runtime. The initial download of the selected model's weights, tokenizer, configuration and WebAssembly library uses the upstream MLC/Hugging Face artifact repositories. Download requires a user action. Supported browsers must expose usable WebGPU; the application performs a real short local-inference test before advertising readiness. Device support and cache retention vary; no APK/IPA is included in this web release.
 
 ## Provider contract

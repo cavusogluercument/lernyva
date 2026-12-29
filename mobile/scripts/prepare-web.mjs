@@ -52,21 +52,21 @@ async function adaptScripts(root) {
     await writeFile(file, text);
   };
   await patch('index.html', [
-    ['<html lang="tr">', '<html lang="tr" class="bilvion-android">'],
+    ['<html lang="tr">', '<html lang="tr" class="lernyva-android">'],
     ['</head>', '<link rel="stylesheet" href="/android-ui.css"></head>'],
     ['<script src="/pdf-compat.js">', '<script src="/android-shell.js"></script><script src="/pdf-compat.js">'],
     ['<script src="/v31.js"></script>', '<script src="/v31.js"></script><script src="/android-ui.js"></script><script src="/android-focus-core.js"></script><script src="/android-focus.js"></script><script src="/android-dashboard-core.js"></script><script src="/android-dashboard.js"></script><script src="/android-tools-core.js"></script><script src="/android-tools.js"></script><script src="/android-experience.js"></script><script src="/android-cpu-ui.js"></script><script src="/android-study-core.js"></script><script src="/android-study.js"></script><script src="/android-routes-core.js"></script><script src="/android-routes.js"></script><script src="/android-exam-core.js"></script><script src="/android-exam.js"></script><script type="module" src="/android-ai.mjs"></script>']
   ]);
   await patch('app.js', [
-    ['function persistTimer(){data.timer={mode,remaining,running,end,cycle,selected,phaseStarted};save()}', 'function persistTimer(){data.timer={mode,remaining,running,end,cycle,selected,phaseStarted};const saved=save();globalThis.BilvionFocusRuntime?.sync(saved);return saved}'],
-    ['function tick(){if(!running)return;', 'function tick(){if(!running||!globalThis.BilvionFocusRuntime?.canTick())return;'],
+    ['function persistTimer(){data.timer={mode,remaining,running,end,cycle,selected,phaseStarted};save()}', 'function persistTimer(){data.timer={mode,remaining,running,end,cycle,selected,phaseStarted};const saved=save();globalThis.LernyvaFocusRuntime?.sync(saved);return saved}'],
+    ['function tick(){if(!running)return;', 'function tick(){if(!running||!globalThis.LernyvaFocusRuntime?.canTick())return;'],
     ['function startTimer(){if(running){', 'function startTimer(){if(running&&end<=Date.now()){tick();return}if(running){'],
     ['day:day(),date:new Date().toISOString(),minutes:data.settings.focus', 'day:day(new Date(end||Date.now())),date:new Date(end||Date.now()).toISOString(),minutes:data.settings.focus'],
-    ['if(data.settings.auto)startTimer()', 'if(data.settings.auto&&!globalThis.BilvionFocusRuntime?.suppressAuto())startTimer()'],
-    ["document.addEventListener('visibilitychange',()=>{tick();persistTimer()})", "document.addEventListener('visibilitychange',()=>globalThis.BilvionFocusRuntime?.onVisibilityChange())"]
+    ['if(data.settings.auto)startTimer()', 'if(data.settings.auto&&!globalThis.LernyvaFocusRuntime?.suppressAuto())startTimer()'],
+    ["document.addEventListener('visibilitychange',()=>{tick();persistTimer()})", "document.addEventListener('visibilitychange',()=>globalThis.LernyvaFocusRuntime?.onVisibilityChange())"]
   ]);
   await patch('v2.js', [
-    ["fetch('/api/'+path,", "BilvionAndroid.cloudFetch('/api/'+path,"]
+    ["fetch('/api/'+path,", "LernyvaAndroid.cloudFetch('/api/'+path,"]
   ], [
     ["let installPrompt;", "window.addEventListener('pagehide'", "$('pwaStatus').textContent='Android uygulaması zaten kurulu.';$('pwaInstall').hidden=true;"]
   ]);
@@ -74,7 +74,7 @@ async function adaptScripts(root) {
     ["Temel uygulama önbelleği hazır.", "Paketlenmiş temel uygulama dosyaları hazır."],
     ["Core app cache is ready.", "Bundled core app files are ready."]
   ], [
-    ["async function offlineCheck7(){", "async function runHealth7(){", "async function offlineCheck7(){return BilvionAndroid.checkAssets()}\n"]
+    ["async function offlineCheck7(){", "async function runHealth7(){", "async function offlineCheck7(){return LernyvaAndroid.checkAssets()}\n"]
   ]);
   await patch('v15.js', [
     ["L15('LERNYVA · GÜNLÜK RİTMİN','LERNYVA · YOUR DAILY RHYTHM')", "new Intl.DateTimeFormat(document.documentElement.lang==='en'?'en-US':'tr-TR',{day:'numeric',month:'long',weekday:'long'}).format(new Date())"]
@@ -84,8 +84,8 @@ async function adaptScripts(root) {
     ["Bu bir PWA, bağımsız APK/IPA değil.", "Bu sürüm Android uygulama paketinden çalışır."]
   ]);
   await patch('v23.js', [
-    ["fetch('/api/ai/viva/check',", "BilvionAndroid.cloudFetch('/api/ai/viva/check',"],
-    ["fetch('/api/'+path,", "BilvionAndroid.cloudFetch('/api/'+path,"]
+    ["fetch('/api/ai/viva/check',", "LernyvaAndroid.cloudFetch('/api/ai/viva/check',"],
+    ["fetch('/api/'+path,", "LernyvaAndroid.cloudFetch('/api/'+path,"]
   ]);
   await patch('v27.js', [], [
     ["$('healthUpdate27').onclick=", "$('healthReload27').onclick=", "$('healthUpdate27').onclick=()=>{$('healthUpdateStatus27').textContent='Android güncellemeleri yeni APK veya Google Play sürümüyle yüklenir.'};\n"]
@@ -96,9 +96,9 @@ async function adaptScripts(root) {
 }
 
 function shellSource(manifest) {
-  const gateway=normalizeGateway(process.env.BILVION_AI_GATEWAY||'');
+  const gateway=normalizeGateway((process.env.LERNYVA_AI_GATEWAY||process.env.BILVION_AI_GATEWAY)||'');
   return `'use strict';
-globalThis.BilvionAndroid = Object.freeze({
+globalThis.LernyvaAndroid = Object.freeze({
   aiGateway: ${JSON.stringify(gateway)},
   cloudFetch: async () => { throw new Error(${JSON.stringify(cloudMessage)}); },
   checkAssets: async () => {

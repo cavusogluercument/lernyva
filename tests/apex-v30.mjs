@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
-const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('web/apex-core.js','utf8'),ctx);const A=ctx.BILVIONApex;
+const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('web/apex-core.js','utf8'),ctx);const A=ctx.LERNYVAApex;
 const q=(id,topic='Pediatri',question=id,answer='A')=>({id,topic,question,answer,options:['A','B','C','D'],source:'Kişisel not',evidence:'A'});
 const a=(p,chosen,id,topic,at=10)=>({id:'exam-'+at,created:at,name:'Test',results:[{...q(id,topic),chosen,result:chosen===null?'blank':chosen==='A'?'correct':'wrong',...(p===null?{}:{confidence:p})}]});
 let rows=A.observations([a(95,'B','q1','A',1),a(25,'A','q2','B',2),a(75,'A','q3','A',3),a(null,'A','q4','B',4),a(95,null,'q5','B',5)]);

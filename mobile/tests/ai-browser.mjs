@@ -3,13 +3,13 @@
 import {prepareWeb} from '../scripts/prepare-web.mjs';
 import {mkdtemp,rm,stat} from 'node:fs/promises';import {tmpdir} from 'node:os';import {resolve,extname} from 'node:path';
 import {createServer} from 'node:http';import {createReadStream} from 'node:fs';import {chromium} from 'playwright-core';import assert from 'node:assert/strict';
-const dir=await mkdtemp(resolve(tmpdir(),'bilvion-ai-ui-')),root=resolve(dir,'public');
-process.env.BILVION_AI_GATEWAY='https://gateway.test';
+const dir=await mkdtemp(resolve(tmpdir(),'lernyva-ai-ui-')),root=resolve(dir,'public');
+process.env.LERNYVA_AI_GATEWAY='https://gateway.test';
 await prepareWeb(resolve('../web'),root);
 const server=createServer(async(req,res)=>{const p=resolve(root,'.'+(req.url==='/'?'/index.html':new URL(req.url,'http://localhost').pathname));if(!p.startsWith(root+'/')||!(await stat(p).catch(()=>null))?.isFile()){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.mjs':'application/javascript','.js':'application/javascript','.png':'image/png','.jpg':'image/jpeg'})[extname(p)]||'application/octet-stream');createReadStream(p).pipe(res)});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
 try{
- browser=await chromium.launch({executablePath:process.env.BILVION_CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+ browser=await chromium.launch({executablePath:(process.env.LERNYVA_CHROMIUM_PATH||process.env.BILVION_CHROMIUM_PATH)||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
  const page=await browser.newPage({viewport:{width:412,height:915}});let sent=0,reports=0,chats=0;const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('https://gateway.test/**',async route=>{
   const req=route.request();const headers={'access-control-allow-origin':'*','access-control-allow-headers':'content-type','access-control-allow-methods':'POST, OPTIONS'};

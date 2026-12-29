@@ -1,4 +1,4 @@
-# BILVION Focus 15.0.0 — gerçekçi sınav salonu
+# Lernyva 15.0.0 — gerçekçi sınav salonu
 
 ## Gerçek Android 7.0 arşivinin denetimi
 - BILVION_7.0_Emulator_20261217_152510.zip: CRC doğrulandı; 98/98 PNG, 0 hata, 0 yatay taşma. Rota kataloğu 24 açık / 34 emekli sayfa.

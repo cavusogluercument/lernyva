@@ -1,4 +1,4 @@
-# BILVION Focus 6.0 — Library / sınav rotası
+# Lernyva 6.0 — Library / sınav rotası
 
 ## Ürün yaklaşımı
 Sade beş ana hedef ve eski çalışma kayıtları korunur. Ana sayaç, mevcut özgün kütüphane görselleriyle gündüz, klasik ve gece sahnelerine dönüştürüldü. Ekran üstü derin odakta aynı sahne ve ses yönetimi; mevcut sentezlenmiş yağmur, rüzgâr ve kahverengi gürültü mikseri kullanılır. Gerçek kütüphane kaydı veya müzik değildir. Ses açık kullanıcı hareketiyle başlar, arka plan/uygulamadan ayrılışta durdurulur. Sessiz/sade seçenek vardır.

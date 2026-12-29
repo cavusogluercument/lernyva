@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const core=globalThis.BilvionDashboardCore;
+  const core=globalThis.LernyvaDashboardCore;
   const root=document.querySelector('#home .dashboard'), actions=root?.querySelector('.android-actions');
   const settings=document.getElementById('dashboardSettings');
   if(!core||!root||!actions||!settings)return;

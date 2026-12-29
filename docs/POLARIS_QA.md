@@ -1,4 +1,4 @@
-# Bilvion Focus 28.0 — Polaris
+# Lernyva 28.0 — Polaris
 
 ## Release intent
 Improve all existing surfaces without changing the private site's audience, replacing saved study data, or adding duplicate modules. Core study controls take priority on the dashboard; advanced feature cards remain in the customizable discovery section. Viva Voice starts with the actual setup/active conversation and offers optional engine configuration separately. Empty question pools link directly to source creation.

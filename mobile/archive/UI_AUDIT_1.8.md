@@ -1,4 +1,4 @@
-# BILVION Focus 1.8.0 — ürün ve arayüz denetimi (16.12.2026)
+# Lernyva 1.8.0 — ürün ve arayüz denetimi (16.12.2026)
 
 ## Girdi: gerçek 1.7.0 Android kaydı
 - Android Studio API 37; kullanıcı tarafından iletilen arşivde 166/166 PNG, 1080×2400, 0 çekim hatası, 0 belge yatay taşması. Arşiv CRC doğrulandı.

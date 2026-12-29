@@ -1,5 +1,5 @@
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const V=vm.runInNewContext(fs.readFileSync('web/voyager-core.js','utf8')+'\nBILVIONVoyager');
+const V=vm.runInNewContext(fs.readFileSync('web/voyager-core.js','utf8')+'\nLERNYVAVoyager');
 assert.equal(V.validDate('2026-02-30'),false);assert.equal(V.validDate('2028-02-29'),true);
 const bulk=V.bulk('Konu 1 | 45 | high\nKonu 2\nKonu 1 | 30 | low\nHatalı | 0 | low\nKonu 3 | 90 | düşük',[],2);
 assert.equal(bulk.rows.length,2);assert.equal(bulk.errors.length,3);assert.equal(bulk.rows[1].estimate,60);

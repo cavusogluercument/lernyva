@@ -1,5 +1,5 @@
 'use strict';
-const BILVIONMomentum=(()=>{
+const LERNYVAMomentum=(()=>{
  const safe=(v,n=150)=>String(v??'').trim().slice(0,n);
  function timeToMin(value){if(!/^\d{2}:\d{2}$/.test(value))return null;const [h,m]=value.split(':').map(Number);return h<24&&m<60?h*60+m:null}
  function formatTime(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}

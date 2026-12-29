@@ -1,4 +1,4 @@
-BILVION local model runtime: pinned @mlc-ai/web-llm 0.2.89.
+Lernyva local model runtime: pinned @mlc-ai/web-llm 0.2.89.
 Upstream packages and licenses:
 
 

@@ -2,7 +2,7 @@ import fs from 'node:fs';import assert from 'node:assert/strict';import {Databas
 const db=new DatabaseSync(':memory:');db.exec(fs.readFileSync('migrations/0001_personal_backups.sql','utf8'));db.exec(fs.readFileSync('migrations/0003_backup_history.sql','utf8'));
 const DB={prepare(sql){return {bind(...args){return {first:async()=>db.prepare(sql).get(...args)??null,all:async()=>({results:db.prepare(sql).all(...args)}),run:async()=>({meta:{changes:db.prepare(sql).run(...args).changes}})}}}}};
 const {default:worker}=await import('./fixture-worker.mjs');const base='https://test.example';
-const request=(user,endpoint,method='GET',body,origin=base)=>worker.fetch(new Request(base+'/api/'+endpoint,{method,headers:{...(user?{'x-bilvion-test-uid':user}:{}),Origin:origin,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})}),{DB});
+const request=(user,endpoint,method='GET',body,origin=base)=>worker.fetch(new Request(base+'/api/'+endpoint,{method,headers:{...(user?{'x-lernyva-test-uid':user}:{}),Origin:origin,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})}),{DB});
 const backup=n=>({format:'bilvion-focus-backup-v1',core:{tasks:[{id:'x',title:'Revision '+n}],cards:[],sessions:[]},learning:{},planner:{blocks:[]}});
 const originalNow=Date.now;Date.now=()=>1800000000000;
 try{

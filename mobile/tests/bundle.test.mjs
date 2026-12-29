@@ -15,7 +15,7 @@ const digest = b => createHash('sha256').update(b).digest('hex');
 const read = (base, path) => readFile(resolve(base, path), 'utf8');
 
 test('Android bundle preserves PWA sources, adapts local assets and verifies SHA-256', async t => {
-  const temp = await mkdtemp(resolve(tmpdir(), 'bilvion-android-test-'));
+  const temp = await mkdtemp(resolve(tmpdir(), 'lernyva-android-test-'));
   t.after(() => rm(temp, {recursive:true, force:true}));
   const dest = resolve(temp, 'public');
   const paths = ['index.html','app.js','v2.js','v7.js','v15.js','v21.js','v23.js','v27.js','v31.js','sw.js'];
@@ -25,7 +25,7 @@ test('Android bundle preserves PWA sources, adapts local assets and verifies SHA
   assert.equal(result.lazy, 2);
   assert.deepEqual(await Promise.all(paths.map(async p=>digest(await readFile(resolve(root,p))))),before);
   const index = await read(dest,'index.html');
-  assert.match(index,/class="bilvion-android"/);
+  assert.match(index,/class="lernyva-android"/);
   assert.ok(index.indexOf('/android-shell.js') < index.indexOf('/app.js'));
   assert.ok(index.indexOf('/android-ui.js') > index.indexOf('/v31.js'));
   assert.ok(index.indexOf('/android-experience.js') > index.indexOf('/android-tools.js'));
@@ -33,9 +33,9 @@ test('Android bundle preserves PWA sources, adapts local assets and verifies SHA
   assert.equal(digest(await readFile(resolve(dest,'icon-192.png'))),digest(await readFile(resolve(root,'icon-192.png'))));
   assert.equal(digest(await readFile(resolve(dest,'icon-512.png'))),digest(brandIcon512));
   assert.doesNotMatch(await read(dest,'v2.js'), /serviceWorker\.register/);
-  assert.match(await read(dest,'v2.js'), /BilvionAndroid\.cloudFetch/);
-  assert.match(await read(dest,'v23.js'), /BilvionAndroid\.cloudFetch/);
-  assert.match(await read(dest,'v7.js'), /BilvionAndroid\.checkAssets/);
+  assert.match(await read(dest,'v2.js'), /LernyvaAndroid\.cloudFetch/);
+  assert.match(await read(dest,'v23.js'), /LernyvaAndroid\.cloudFetch/);
+  assert.match(await read(dest,'v7.js'), /LernyvaAndroid\.checkAssets/);
   await assert.rejects(readFile(resolve(dest,'_headers')), {code:'ENOENT'});
   let corrupt = false;
   const context = {
@@ -46,10 +46,10 @@ test('Android bundle preserves PWA sources, adapts local assets and verifies SHA
     }
   };
   runInNewContext(await read(dest,'android-shell.js'),context);
-  assert.deepEqual(Array.from(await context.BilvionAndroid.checkAssets()),[]);
+  assert.deepEqual(Array.from(await context.LernyvaAndroid.checkAssets()),[]);
   corrupt = true;
-  assert.deepEqual(Array.from(await context.BilvionAndroid.checkAssets()),['/app.js']);
-  await assert.rejects(context.BilvionAndroid.cloudFetch('/api/status'), /henüz bağlanmadı/);
+  assert.deepEqual(Array.from(await context.LernyvaAndroid.checkAssets()),['/app.js']);
+  await assert.rejects(context.LernyvaAndroid.cloudFetch('/api/status'), /henüz bağlanmadı/);
 
   // Missing assets must fail before replacing a known-good package.
   const broken = resolve(temp,'broken');
@@ -60,7 +60,7 @@ test('Android bundle preserves PWA sources, adapts local assets and verifies SHA
 });
 
 test('generated Android configuration is deterministic and idempotent', async t => {
-  const temp = await mkdtemp(resolve(tmpdir(), 'bilvion-native-test-'));
+  const temp = await mkdtemp(resolve(tmpdir(), 'lernyva-native-test-'));
   t.after(() => rm(temp,{recursive:true,force:true}));
   const app = resolve(temp,'app'), main = resolve(app,'src/main'), res = resolve(main,'res');
   for (const name of ['drawable','mipmap-anydpi-v26','values']) await mkdir(resolve(res,name),{recursive:true});
@@ -76,18 +76,18 @@ test('generated Android configuration is deterministic and idempotent', async t 
   assert.match(await read(main,'java/com/bilvion/focus/MainActivity.java'),/registerPlugin\(FocusToolsPlugin.class\)/);
   assert.match(await read(main,'java/com/bilvion/focus/MainActivity.java'),/setAppearanceLightStatusBars\(light\)/);
   assert.match(await read(main,'java/com/bilvion/focus/FocusToolsPlugin.java'),/setSystemBarTheme\(PluginCall call\)/);
-  assert.match(await read(res,'xml/bilvion_focus_widget_info.xml'),/android:updatePeriodMillis="1800000"/);
-  assert.match(await read(res,'layout/bilvion_focus_widget.xml'),/widget_progress/);
+  assert.match(await read(res,'xml/lernyva_focus_widget_info.xml'),/android:updatePeriodMillis="1800000"/);
+  assert.match(await read(res,'layout/lernyva_focus_widget.xml'),/widget_progress/);
   assert.match(gradle,/targetSdkVersion rootProject.ext.targetSdkVersion/);
   assert.match(gradle,/versionCode 29/);
   assert.match(gradle,/versionName "17.0.0"/);
   assert.match(gradle,/applicationIdSuffix "\.preview"/);
   assert.match(await read(app,"src/debug/res/values/preview_strings.xml"),/Lernyva Preview/);
   assert.match(await read(res,'values/styles.xml'),/windowSplashScreenAnimatedIcon/);
-  assert.equal(digest(await readFile(resolve(res,'drawable-nodpi/bilvion_logo.png'))),digest(await readFile(resolve(root,'icon-512.png'))));
+  assert.equal(digest(await readFile(resolve(res,'drawable-nodpi/lernyva_logo.png'))),digest(await readFile(resolve(root,'icon-512.png'))));
   await configureAndroid(temp,resolve(root,'icon-512.png'));
   assert.equal(await read(main,'AndroidManifest.xml'),manifest);
   assert.equal(await read(app,'build.gradle'),gradle);
   await configureAndroid(temp);
-  assert.equal(digest(await readFile(resolve(res,'drawable-nodpi/bilvion_logo.png'))),digest(brandIcon512));
+  assert.equal(digest(await readFile(resolve(res,'drawable-nodpi/lernyva_logo.png'))),digest(brandIcon512));
 });

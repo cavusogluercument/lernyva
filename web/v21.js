@@ -1,6 +1,6 @@
 'use strict';
-let v21;try{v21=BILVIONSanctuary.sanitize(JSON.parse(localStorage.getItem('bilvion-sanctuary-v21')||'{}'))}catch{v21=BILVIONSanctuary.sanitize({})}
-const S21=BILVIONSanctuary;
+let v21;try{v21=LERNYVASanctuary.sanitize(JSON.parse(localStorage.getItem('bilvion-sanctuary-v21')||'{}'))}catch{v21=LERNYVASanctuary.sanitize({})}
+const S21=LERNYVASanctuary;
 function saveSanctuary21(next=v21){try{const raw=JSON.stringify(next);if(raw.length>650000)throw Error('Sanctuary kayıt sınırı');localStorage.setItem('bilvion-sanctuary-v21',raw);v21=next;return true}catch{toast('Sanctuary kayıtları kaydedilemedi. Yedek al.');return false}}
 const copySanctuary21=()=>JSON.parse(JSON.stringify(v21));
 function updatePrefs21(f){const next=copySanctuary21();f(next.prefs);return saveSanctuary21(next)}

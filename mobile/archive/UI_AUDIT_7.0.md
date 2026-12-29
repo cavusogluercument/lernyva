@@ -1,4 +1,4 @@
-# BILVION Focus 7.0.0 — Sınav kanıtı ve rota denetimi
+# Lernyva 7.0.0 — Sınav kanıtı ve rota denetimi
 
 ## Gönderilen gerçek Android 6.0 QA arşivi
 - BILVION_6.0_Emulator_20261217_150849.zip: API 37, 1080×2400, 194 PNG; arşiv bütünlüğü doğrulandı. 58 bağımsız sayfa görüldü. Hata ve yatay taşma raporlanmadı.

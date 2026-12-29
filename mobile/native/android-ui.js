@@ -7,7 +7,7 @@
   const dock = document.getElementById('mobileDock27');
   const search = document.getElementById('navSearch6');
   if (!home || !dashboard || !sidebar || !dock || !search) {
-    console.error('BILVION Android: expected workspace structure is missing');
+    console.error('Lernyva Android: expected workspace structure is missing');
     return;
   }
 
@@ -133,7 +133,7 @@
   logo.width = 30;
   logo.height = 30;
   const wordmark = make('span');
-  wordmark.append(make('strong', '', 'Bilvion Focus'), make('small', 'android-brand-company', 'Bilvion Technology'));
+  wordmark.append(make('strong', '', 'Lernyva'), make('small', 'android-brand-company', 'AI Learning Workspace'));
   brand.append(logo, wordmark);
   document.querySelector('.topbar .rowflex').append(brand);
 
@@ -251,7 +251,7 @@
       if (document.getElementById('searchModal13').classList.contains('open')) { closeSearch13(); return; }
       if (document.getElementById('bookletHallModal12').classList.contains('open')) { document.getElementById('bookletHallCancel12').click(); return; }
       if (document.getElementById('preflight11').classList.contains('open')) { resetPreflight11(); return; }
-      if (globalThis.BilvionNativeRuntime?.exitReading()) return;
+      if (globalThis.LernyvaNativeRuntime?.exitReading()) return;
       if (document.getElementById('focusOverlay').classList.contains('open')) { closeFocus(); return; }
       if (document.getElementById('examExperience10').classList.contains('open')) { document.getElementById('hallClose10').click(); return; }
       if (document.getElementById('immersiveStage10').classList.contains('full10')) { closeLibrary10(); return; }
@@ -269,7 +269,7 @@
       if(minimize&&app?.minimizeApp){tick();persistTimer();Promise.resolve(app.minimizeApp()).catch(console.error);}
   }
   if (app?.addListener && globalThis.Capacitor?.getPlatform?.() === 'android') {
-    Promise.resolve(app.addListener('appStateChange', state => globalThis.BilvionFocusRuntime?.onAppStateChange(state))).catch(console.error);
+    Promise.resolve(app.addListener('appStateChange', state => globalThis.LernyvaFocusRuntime?.onAppStateChange(state))).catch(console.error);
     Promise.resolve(app.addListener('backButton',()=>backAction(true))).catch(console.error);
   }
 })();

@@ -1,4 +1,4 @@
-# BILVION Focus 29.0 — Ultra Pro
+# Lernyva 29.0 — Ultra Pro
 
 Ultra Pro adds a genuinely functional command center while preserving the earlier modules, account audience, and saved-data schemas.
 

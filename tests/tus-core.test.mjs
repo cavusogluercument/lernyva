@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const ctx={};vm.runInNewContext(readFileSync(new URL('../web/tus-core.js',import.meta.url),'utf8'),ctx);
-const T=ctx.BILVIONTUS;
+const T=ctx.LERNYVATUS;
 assert.ok(T&&T.catalog.length===2);
 assert.ok(T.catalog[0].subjects.length>=7);
 assert.ok(T.catalog[1].subjects.some(x=>x.id==='pediatrics'));

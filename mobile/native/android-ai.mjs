@@ -5,8 +5,8 @@ const label=(node,a,b)=>{node.textContent=tr(a,b);node.dataset.langTr=a;node.dat
 const button=(a,b,fn,cls='btn')=>{const n=label(el('button',cls),a,b);n.type='button';n.onclick=fn;return n};
 const wrap=(a,b,node)=>{const n=el('label','android-ai-field');n.append(label(el('span'),a,b),node);return n};
 const root=$('coach'),head=root.querySelector('.pagehead');
-label(head.querySelector('h1'),'Bilvion Asistan','Bilvion Assistant');
-label(head.querySelector('p'),'Bilvion Technology · Öğren, üret, konuş.','Bilvion Technology · Learn, create, talk.');
+label(head.querySelector('h1'),'Lernyva Asistanı','Lernyva Assistant');
+label(head.querySelector('p'),'Lernyva · Öğren, üret, konuş.','Lernyva · Learn, create, talk.');
 head.querySelector('.eyebrow')?.remove();
 for(const c of root.children)if(c!==head)c.classList.add('android-panel-hidden');
 const panel=el('section','card android-ai-panel');panel.id='androidAiPanel';
@@ -25,7 +25,7 @@ const minutes=el('input','field');minutes.id='androidAiMinutes';minutes.type='nu
 const questionWrap=wrap('Sorun','Your question',question),timeWrap=wrap('Süre (dakika)','Minutes',minutes);
 const engine=el('select','field');engine.id='androidAiEngine';
 for(const [value,a,b] of [['local','Cihaz içi kaynak analizi','On-device source analysis'],['device','Qwen · CPU dil modeli','Qwen · CPU language model'],['cloud','Bulut AI (isteğe bağlı)','Cloud AI (optional)']]){const o=label(el('option'),a,b);o.value=value;engine.append(o)}
-const gateway=globalThis.BilvionAndroid.aiGateway;engine.value='local';
+const gateway=globalThis.LernyvaAndroid.aiGateway;engine.value='local';
 const consent=el('input');consent.type='checkbox';consent.id='androidAiConsent';
 const consentLabel=el('label','android-ai-consent');const consentCopy=label(el('span'),'Bu isteği, varsa fotoğrafı ve sınırlı sohbet bağlamını AI sunucusuna göndermeyi onaylıyorum. Hassas bilgi paylaşma.','I agree to send this request, any photo and limited conversation context to the AI server. Do not share sensitive information.');consentLabel.append(consent,consentCopy);
 const provider=el('p','muted android-ai-provider');provider.id='androidAiProvider';
@@ -145,7 +145,7 @@ function refresh(){
  const cloud=engine.value==='cloud',local=engine.value==='local';
  textWrap.hidden=tutor;sourceTools.hidden=plan||tutor;goalImport.hidden=!plan;timeWrap.hidden=!plan;questionWrap.hidden=!(ask||tutor);
  source.maxLength=(local&&!plan||ask)?12000:2800;question.maxLength=tutor?(cloud?2400:800):300;
- question.rows=tutor?3:2;question.placeholder=tutor?tr('Bilvion’a bir şey sor…','Ask Bilvion anything…'):tr('Örn. Fotosentezin amacı nedir?','E.g. What is the purpose of photosynthesis?');
+ question.rows=tutor?3:2;question.placeholder=tutor?tr('Lernyva’ya bir şey sor…','Ask Lernyva anything…'):tr('Örn. Fotosentezin amacı nedir?','E.g. What is the purpose of photosynthesis?');
  label(textWrap.querySelector('span'),plan?'Çalışma hedeflerin':'Kaynak metni',plan?'Study goals':'Source text');
  source.placeholder=plan?tr('Örn. Pediatri, zor: yenidoğan, aktif tekrar…','E.g. Pediatrics, hard: newborn care, recall…'):tr('Ders metnini yapıştır veya kütüphaneden seç…','Paste study text or choose from your library…');
  engine.querySelector('[value="device"]').disabled=quiz;engine.querySelector('[value="local"]').disabled=tutor;engine.querySelector('[value="cloud"]').disabled=ask||quiz||!gateway;
@@ -195,11 +195,11 @@ function saveStudyNote(items,which,host){
  const body=tr('## Çalışma özeti','## Study summary')+'\n\n'+entries.map(item=>'- '+item.text+(item.evidence&&item.evidence!==item.text?'\n  '+tr('Kaynak: ','Source: ')+item.evidence:'')).join('\n\n')+'\n\n'+tr('İşleme: ','Processing: ')+(which==='local'?tr('Cihaz içi kaynak analizi','On-device source analysis'):tr('Üretken AI · doğrula','Generative AI · verify'));
  const title=tr('Çalışma özeti: ','Study summary: ')+entries[0].text.replace(/\s+/g,' ').slice(0,78);
  const buttonNode=button('Ders notlarıma kaydet','Save to study notes',()=>{
-   const existing=v6.notes.find(n=>n.subject==='BILVION AI'&&n.body===body);
+   const existing=v6.notes.find(n=>(n.subject==='Lernyva AI'||n.subject==='BILVION AI')&&n.body===body);
    let target=existing;
    if(!target){
      if(v6.notes.length>=300){status.textContent=tr('Not sınırına ulaştın.','Study note limit reached.');return;}
-     target={id:uid(),title,subject:'BILVION AI',tags:'',body,pinned:false,updated:Date.now()};
+     target={id:uid(),title,subject:'Lernyva AI',tags:'',body,pinned:false,updated:Date.now()};
      v6.notes.unshift(target);
      if(!save6()){v6.notes.shift();status.textContent=tr('Not kaydedilemedi.','Could not save note.');return;}
      render();
@@ -258,7 +258,7 @@ function showTutor(){
  clear();if(!tutorHistory.length)return;
  result.append(label(el('h3'),'Sohbet','Conversation'),label(el('p','muted'),'Küçük yerel modeller basit sorularda işe yarayabilir ancak yanlış bilgi üretebilir; önemli bilgileri doğrula. Sohbet oturum belleğinde kalır; bulutta yalnızca onaylanan bağlam gönderilir.','Small local models can help with simple prompts but may be wrong; verify important information. Chat stays in session memory; approved context is sent only in cloud mode.'));
  for(const [i,turn] of tutorHistory.entries()){
-  const q=el('div','android-ai-message android-ai-message-user');q.append(label(el('small'),'Sen','You'),el('p','',turn.question));const a=el('div','android-ai-message android-ai-message-model');a.append(el('small','',turn.provider==='cloud'?'Bilvion · Cloud':'Bilvion · Qwen'),assistantText(turn.answer));a.append(button('Sesli oku','Read aloud',()=>speakAnswer(turn.answer),'btn android-assistant-read'));
+  const q=el('div','android-ai-message android-ai-message-user');q.append(label(el('small'),'Sen','You'),el('p','',turn.question));const a=el('div','android-ai-message android-ai-message-model');a.append(el('small','',turn.provider==='cloud'?'Lernyva · Cloud':'Lernyva · Qwen'),assistantText(turn.answer));a.append(button('Sesli oku','Read aloud',()=>speakAnswer(turn.answer),'btn android-assistant-read'));
   if(i===tutorHistory.length-1){for(const followup of turn.followups){const suggestion=button(followup,followup,()=>{question.value=followup;question.focus()});a.append(suggestion);}a.append(button('Kart olarak kaydet','Save as flashcard',()=>{try{saveCards([{question:turn.question,answer:turn.answer}]);status.textContent=tr('AI kartı kaydedildi. Bilgiyi doğrula.','AI card saved. Verify its content.')}catch(e){status.textContent=e.message}}));a.append(button('Yanıtı kopyala','Copy answer',()=>copyText(turn.answer,a)));saveStudyNote([{text:turn.answer}],turn.provider||'device',a);addReport(a,turn.answer);}
   result.append(q,a);
  }
@@ -320,9 +320,9 @@ action('#androidPlanTools','AI ile planla','Plan with AI','plan');action('#andro
 // AI is also available in context, right beside the existing timer workspace.
 const homeAction=button('AI ile öğren','Learn with AI',()=>open('source'),'btn android-ai-home');homeAction.id='androidAiHome';
 document.querySelector('#home .android-actions')?.append(homeAction);
-const voiceHome=button('Bilvion Asistan','Bilvion Assistant',()=>open('tutor'),'btn android-ai-home');voiceHome.id='androidAssistantHome';document.querySelector('#home .android-actions')?.append(voiceHome);
+const voiceHome=button('Lernyva Asistanı','Lernyva Assistant',()=>open('tutor'),'btn android-ai-home');voiceHome.id='androidAssistantHome';document.querySelector('#home .android-actions')?.append(voiceHome);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeaking()});
-const privacy=$('androidPrivacy');privacy?.append(label(el('p','muted'),'AI: Varsayılan kaynak analizi çevrimdışıdır; Qwen isteğe bağlı ilk model indirmesi gerektirir. Yerel sohbet oturum belleğindedir. Bulut modu yalnızca açık onayla seçili metni, sınırlı sohbet bağlamını ve varsa soru fotoğrafını Bilvion Technology geçidine ve OpenAI hizmetine gönderir. Kayıtlar otomatik gönderilmez.','AI: default source analysis is offline; Qwen requires an optional initial model download. Local chat is held in session memory. Cloud mode sends selected text, bounded context and optional question photo only with consent to the Bilvion Technology gateway and OpenAI. Records are not uploaded automatically.'));
+const privacy=$('androidPrivacy');privacy?.append(label(el('p','muted'),'AI: Varsayılan kaynak analizi çevrimdışıdır; Qwen isteğe bağlı ilk model indirmesi gerektirir. Yerel sohbet oturum belleğindedir. Bulut modu yalnızca açık onayla seçili metni, sınırlı sohbet bağlamını ve varsa soru fotoğrafını Lernyva geçidine ve OpenAI hizmetine gönderir. Kayıtlar otomatik gönderilmez.','AI: default source analysis is offline; Qwen requires an optional initial model download. Local chat is held in session memory. Cloud mode sends selected text, bounded context and optional question photo only with consent to the Lernyva gateway and OpenAI. Records are not uploaded automatically.'));
 mode.value='tutor';activeMode='tutor';engineDetails.open=!!gateway;refresh();
 new MutationObserver(()=>refresh()).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 new MutationObserver(updateModel).observe($('deviceBadge26'),{childList:true,subtree:true,characterData:true});

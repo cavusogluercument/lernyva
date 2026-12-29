@@ -85,7 +85,7 @@ test('local tutor bounds dialogue and refuses malformed model output',async()=>{
 test('general chat preserves selected style, consent, bounded context, moderation and quota',async()=>{
  const {prepareTutor,validateTutor}=await import('../native/android-ai-core.mjs');
  const p=prepareTutor({question:'Bir Python fonksiyonu yaz',style:'write',provider:'cloud',history:Array.from({length:9},()=>({question:'Önceki soru',answer:'Önceki yanıt'}))});
- assert.equal(p.history.length,4);assert.match(p.instructions,/Bilvion Technology/);assert.match(p.instructions,/code/);
+ assert.equal(p.history.length,4);assert.match(p.instructions,/Lernyva/);assert.match(p.instructions,/code/);
  assert.throws(()=>prepareTutor({question:'Merhaba',style:'unknown'}));
  assert.throws(()=>prepareTutor({question:'a'.repeat(2401),provider:'cloud'}));
  assert.equal(validateTutor({answer:'a'.repeat(3000),followups:[]},'cloud').answer.length,3000);
@@ -93,7 +93,7 @@ test('general chat preserves selected style, consent, bounded context, moderatio
  const gate=makeGateway(async(url,opt)=>{
   const payload=JSON.parse(opt.body);
   if(url.includes('/moderations')){moderation++;assert.ok(payload.input);return Response.json({results:[{flagged:false}]})}
-  model++;assert.equal(payload.text.format.name,'bilvion_chat');assert.equal(payload.store,false);assert.match(payload.input,/Python/);
+  model++;assert.equal(payload.text.format.name,'lernyva_chat');assert.equal(payload.store,false);assert.match(payload.input,/Python/);
   return Response.json({status:'completed',output:[{content:[{type:'output_text',text:JSON.stringify(answer)}]}]})
  });
  const env={AI_ENABLED:'true',DAILY_LIMIT:'1',OPENAI_API_KEY:'test-only',RATE:{limit:async()=>({success:true})},AI_QUOTA:{prepare:()=>({bind:()=>({first:async()=>++quota===1?{calls:1}:null})})}};

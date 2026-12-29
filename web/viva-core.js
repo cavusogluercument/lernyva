@@ -1,5 +1,5 @@
 'use strict';
-const BILVIONViva=(()=>{
+const LERNYVAViva=(()=>{
  const weights=Object.freeze([40,30,20,10]),formats=new Set(['mcq','truefalse','cloze','open','matching','oral','mechanism','clinical','card','custom']);
  const str=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
  const norm=v=>str(v,8000).replace(/[İIı]/g,'i').toLowerCase().replace(/\s+/g,' ');

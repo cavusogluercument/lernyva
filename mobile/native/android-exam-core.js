@@ -32,5 +32,5 @@
     const slow=visits.slice().sort((a,b)=>b.seconds-a.seconds).slice(0,3).map(v=>({number:v.index+1,seconds:Math.round(v.seconds)}));
     return {count,answered:p.answered,blank:p.blank,scored,correct:scored?sc.correct:null,wrong:scored?sc.wrong:null,net:scored?sc.net:null,accuracy:scored?Math.round(sc.correct/count*100):null,duration,secondsPerQuestion:p.answered?Math.round(duration/p.answered):null,slow,changes:visits.reduce((sum,v)=>sum+Math.max(0,Number(v.changes)||0),0)};
   }
-  globalThis.BilvionExamCore=Object.freeze({presets,setup,remaining,progress,result});
+  globalThis.LernyvaExamCore=Object.freeze({presets,setup,remaining,progress,result});
 })();

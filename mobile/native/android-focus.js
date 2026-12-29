@@ -48,7 +48,7 @@
     precision.disabled=busy;
     precision.textContent=label('Tam zamanlı alarm izni','Exact alarm access');
   }
-  const coordinator = BilvionFocusCore.create({plugin,snapshot:()=>({running,mode,end,saved}),enabled:()=>enabled,onStatus:renderStatus});
+  const coordinator = LernyvaFocusCore.create({plugin,snapshot:()=>({running,mode,end,saved}),enabled:()=>enabled,onStatus:renderStatus});
   const persistPreference = value => {
     try { localStorage.setItem(preference,value?'on':'off'); enabled=value; return true; }
     catch { toast(label('Tercih kaydedilemedi.','Preference could not be saved.')); return false; }
@@ -84,7 +84,7 @@
     finally { catchingUp=false; }
     coordinator.sync(true);
   }
-  globalThis.BilvionFocusRuntime=Object.freeze({
+  globalThis.LernyvaFocusRuntime=Object.freeze({
     sync(ok) { saved=ok; if (ready) coordinator.sync(); },
     canTick:()=>ready&&active&&!document.hidden,
     suppressAuto:()=>catchingUp,
@@ -94,7 +94,7 @@
   // A native notification tap brings the user to the existing timer; its deadline
   // is reconciled by the timer, not by the notification payload.
   if (plugin?.addListener) Promise.resolve(plugin.addListener('localNotificationActionPerformed',event=>{
-    if(event.notification?.id!==BilvionFocusCore.id) return;
+    if(event.notification?.id!==LernyvaFocusCore.id) return;
     navigate('home'); resume();
   })).catch(()=>{});
   if (app?.getState) Promise.resolve(app.getState()).then(state=>{

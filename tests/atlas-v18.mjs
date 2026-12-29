@@ -1,5 +1,5 @@
 import vm from 'node:vm';import fs from 'node:fs';import assert from 'node:assert/strict';
-const A=vm.runInNewContext(fs.readFileSync('web/atlas-core.js','utf8')+'\nBILVIONAtlas');
+const A=vm.runInNewContext(fs.readFileSync('web/atlas-core.js','utf8')+'\nLERNYVAAtlas');
 const text=('Özgün içerik.\nÇalışma notu ve klinik mekanizma. '.repeat(2000)).slice(0,200000);
 const pages=A.pages(text);assert.equal(pages.join(''),text);assert.ok(pages.every(p=>p.length<=1800));
 assert.ok(A.snippet('BİLGİ ve klinik','bilgi'));assert.ok(A.snippet('IBUPROFEN','ibuprofen'));assert.equal(A.snippet('Klinik','başka'),null);

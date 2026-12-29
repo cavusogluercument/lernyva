@@ -1,6 +1,6 @@
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
 import {webcrypto} from 'node:crypto';
-const B=vm.runInNewContext(fs.readFileSync('web/batch-core.js','utf8')+'\nBILVIONBatch',{crypto:webcrypto});
+const B=vm.runInNewContext(fs.readFileSync('web/batch-core.js','utf8')+'\nLERNYVABatch',{crypto:webcrypto});
 const file=(name,body)=>({name,size:Buffer.byteLength(body),arrayBuffer:async()=>new TextEncoder().encode(body).buffer,text:async()=>body});
 const a=file('chapter1.pdf','same content'),b=file('renamed.pdf','same content'),c=file('chapter1.pdf','different content'),d=file('new.txt','hello');
 let existing=[{id:'legacy',filename:'chapter1.pdf',file:a,created:1}];

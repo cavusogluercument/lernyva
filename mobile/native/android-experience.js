@@ -112,11 +112,11 @@
  sidebar.insertBefore(menu,footer);
  const brand=sidebar.querySelector('.brand'),close=el('button','android-menu-close');close.type='button';close.textContent='';const closeIcon=el('span');closeIcon.dataset.uiIcon='close';close.append(closeIcon);
  close.setAttribute('aria-label',t('Menüyü kapat','Close menu'));close.onclick=()=>$id('navShade17').click();brand.append(close);
- copy(brand.querySelector('small'),'Bilvion Technology','Bilvion Technology');
+ copy(brand.querySelector('small'),'AI Öğrenme Alanı','AI Learning Workspace');
  const themeControl=footer.querySelector('.android-theme-button'); // moved to Settings below
  footer.querySelector('.levelbox')?.classList.add('android-panel-hidden');
  footer.querySelector('nav')?.classList.add('android-panel-hidden');
- copy(footer.querySelector(':scope > small'),'Bilvion Technology · 16.0.0','Bilvion Technology · 16.0.0');
+ copy(footer.querySelector(':scope > small'),'Lernyva · 16.0.0','Lernyva · 16.0.0');
  navApply15=function(){
   const active=document.querySelector('.view.active')?.id;
   for(const b of menu.children){const selected=b.dataset.androidLaunch===active;b.classList.toggle('android-menu-current',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
@@ -166,7 +166,7 @@
  $id('nexusHistoryRefresh20')?.closest('.card')?.classList.add('android-unavailable-content');
  $id('nexusPreview20')?.classList.add('android-unavailable-content');
  // Replace misleading web install/permissions messaging only in the APK.
- const install=notice('install','BILVION Focus Android kurulu','BILVION Focus Android is installed','Yerel çalışma araçların hazır. Bu bir web kısayolu değil, Android uygulamasıdır.','Your local study tools are ready. This is an installed Android app, not a browser shortcut.',[['Android araçları','Android tools','dashboardSettings'],['Uygulama sağlığı','App health','systemHealth']]);
+ const install=notice('install','Lernyva Android kurulu','Lernyva Android is installed','Yerel çalışma araçların hazır. Bu bir web kısayolu değil, Android uygulamasıdır.','Your local study tools are ready. This is an installed Android app, not a browser shortcut.',[['Android araçları','Android tools','dashboardSettings'],['Uygulama sağlığı','App health','systemHealth']]);
  if(install){
    const head=$id('install').querySelector('.pagehead');
    copy(head.querySelector('h1'),'Cihaz ve uygulama','Device and app');
@@ -211,7 +211,7 @@
  if(updateBox){
    const heading=updateBox.querySelector('h3'),desc=updateBox.querySelector('p');
    if(heading)copy(heading,'Android paket sürümü','Android package version');
-   if(desc)copy(desc,'BILVION Focus 16.0.0 · APK ile güncellenir. Yerel kayıtlarını güncellemeden önce yedekleyebilirsin.','BILVION Focus 16.0.0 · Updates use APK packages. Back up your local records before updating.');
+   if(desc)copy(desc,'Lernyva 16.0.0 · APK ile güncellenir. Yerel kayıtlarını güncellemeden önce yedekleyebilirsin.','Lernyva 16.0.0 · Updates use APK packages. Back up your local records before updating.');
    updateBox.querySelector('a[href="/cdn-cgi/access/logout"]')?.classList.add('android-unavailable-content');
    $id('healthUpdateStatus27')?.classList.add('android-unavailable-content');
    updateBox.querySelector('.rowflex')?.classList.add('android-unavailable-content');
@@ -535,7 +535,7 @@
  const facts=[
    ['Yerel çalışma alanı','Local workspace','Görevler, notlar, kaynaklar, kartlar ve odak kayıtları cihazda saklanır. Hesap, çevrimiçi eşitleme ve reklam hizmeti bu sürümde bulunmaz.','Tasks, notes, resources, cards and focus records are stored on your device. This build has no account, online sync or advertising service.'],
    ['İzinler ve ses','Permissions and voice','Seans bildirimleri ve mikrofon yalnızca ilgili özellikler için kullanılır. Ses tanıma seçilirse cihazın konuşma hizmeti kendi internet bağlantısını kullanabilir.','Notifications and microphone access support the related features. If you use speech recognition, your device’s speech service may use its own internet connection.'],
-   ['Yedekleme ve silme','Backup and deletion','Yedek dosyanı istediğin yerde saklayabilirsin. Uygulamayı kaldırmak veya Android Ayarlar > Uygulamalar > BILVION Focus > Depolama > Verileri temizle işlemi yerel kayıtlarını siler. Önce yedek al. Dışa aktardığın dosyaları ayrıca silmen gerekir.','Keep backup files where you choose. Uninstalling or clearing storage in Android Settings > Apps > BILVION Focus > Storage deletes local records. Back up first. Delete exported files separately.']
+   ['Yedekleme ve silme','Backup and deletion','Yedek dosyanı istediğin yerde saklayabilirsin. Uygulamayı kaldırmak veya Android Ayarlar > Uygulamalar > Lernyva > Depolama > Verileri temizle işlemi yerel kayıtlarını siler. Önce yedek al. Dışa aktardığın dosyaları ayrıca silmen gerekir.','Keep backup files where you choose. Uninstalling or clearing storage in Android Settings > Apps > Lernyva > Storage deletes local records. Back up first. Delete exported files separately.']
  ];
  for(const [tr,en,descTr,descEn] of facts){
    const row=el('div','android-privacy-row');row.append(copy(el('h3'),tr,en),copy(el('p'),descTr,descEn));privacy.append(row);

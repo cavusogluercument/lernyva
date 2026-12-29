@@ -1,4 +1,4 @@
-# BILVION Focus 2.1.0 — cihazda çalışan öğrenme asistanı ve gezinme
+# Lernyva 2.1.0 — cihazda çalışan öğrenme asistanı ve gezinme
 17 Aralık 2026
 
 ## Girdi: gerçek Android 2.0.0 testi

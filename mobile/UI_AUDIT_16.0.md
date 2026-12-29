@@ -1,4 +1,4 @@
-# Bilvion Focus 16.0.0 — Bilvion Technology
+# Lernyva 16.0.0 — Lernyva
 - Android 16.0.0 / versionCode 28. Önceki 24 aktif, 34 emekli rota ve beş ana sekme korunur.
 - Asistan beş tarz, cihaz içi CPU veya açık onaylı merkezi AI, konuşma geçmişi, not/kart ve rapor. Sesli diktede gönderim otomatik değildir. Android TTS, mikrofon hizmeti ve ses durdurma için native bridge.
 - JPEG fotoğraf için cihazda yeniden kodlama ve boyut sınırı, açık onay; gateway moderasyon, global kota ve yapılandırma bayrağı. Varsayılan APK internet tabanlı üretken sohbeti etkinleştirmez.

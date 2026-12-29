@@ -31,7 +31,16 @@ assert.equal(png192.readUInt32BE(20),192);
 assert.equal(png512.readUInt32BE(16),512);
 assert.equal(png512.readUInt32BE(20),512);
 assert.match(index,/<strong>Lernyva<\/strong>/);
-assert.match(sw,/lernyva-v34/);
+assert.match(sw,/lernyva-v34-brand1/);
+assert.match(read('web/v7.js'),/lernyva-v34-brand1/);
+assert.ok(!/cavusogluercument\/bilvion-focus/i.test(read('README.md')));
+assert.match(read('README.md'),/cavusogluercument\/lernyva\.git/);
+for (const file of ['.github/workflows/android.yml','.github/workflows/qa.yml','mobile/native/android-ui.js','mobile/native/android-experience.js','mobile/native/android-focus-core.js','mobile/native/android-ai.mjs','mobile/PRIVACY_POLICY_DRAFT.html','web/pdf-export.mjs','web/v8.js']) {
+  assert.doesNotMatch(read(file),/bilvion\s+(focus|technology|assistant|asistan)/i,`${file} must use the new display brand`);
+}
+assert.match(read('mobile/native/android-focus-core.js'),/title:'Lernyva'/);
+assert.match(read('web/pdf-export.mjs'),/Lernyva/);
+assert.match(read('web/v3.js'),/bilvion-focus-backup-v1/);
 assert.match(sw,/X-Bilvion-Asset'\)==='34/);
 for(const icon of manifest.icons)assert.ok(fs.existsSync(path.join(root,'web',icon.src.replace(/^\//,''))),`Missing PWA icon: ${icon.src}`);
 assert.equal(packageJson.version,'34.0.0-rc.1');

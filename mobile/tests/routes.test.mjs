@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../native/android-routes-core.js';
-const r=globalThis.BilvionRoutesCore;
+const r=globalThis.LernyvaRoutesCore;
 test('24 unique canonical pages, five primary navigation destinations',()=>{
  assert.equal(r.all.length,24);assert.equal(new Set(r.all).size,24);assert.deepEqual(r.groups.primary,['home','planner','coach','library','synapse']);
 });

@@ -11,7 +11,7 @@ export async function configureAndroid(androidRoot = resolve(mobileRoot, 'androi
   const manifest = resolve(main, 'AndroidManifest.xml');
   let xml = await readFile(manifest, 'utf8');
   if (!/android:allowBackup="(?:true|false)"/.test(xml)) throw new Error('Review Android manifest template: allowBackup missing');
-  // Study documents and notes stay local; users can make explicit exports within BILVION.
+  // Study documents and notes stay local; users can make explicit exports within Lernyva.
   xml = xml.replace(/android:allowBackup="(?:true|false)"/, 'android:allowBackup="false"');
   if (!xml.includes('android:usesCleartextTraffic=')) {
     xml = xml.replace('<application', '<application\n        android:usesCleartextTraffic="false"');
@@ -34,7 +34,7 @@ export async function configureAndroid(androidRoot = resolve(mobileRoot, 'androi
                 <action android:name="android.intent.action.TIME_SET"/>
                 <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
             </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bilvion_focus_widget_info"/>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/lernyva_focus_widget_info"/>
         </receiver>
     ` + anchor);
   }
@@ -43,19 +43,19 @@ export async function configureAndroid(androidRoot = resolve(mobileRoot, 'androi
   await cp(resolve(mobileRoot,'native','android'),main,{recursive:true,force:true});
 
   await mkdir(resolve(res, 'drawable-nodpi'), { recursive: true });
-  if(logo)await cp(logo, resolve(res, 'drawable-nodpi', 'bilvion_logo.png'));
-  else await writeFile(resolve(res, 'drawable-nodpi', 'bilvion_logo.png'),brandIcon512);
+  if(logo)await cp(logo, resolve(res, 'drawable-nodpi', 'lernyva_logo.png'));
+  else await writeFile(resolve(res, 'drawable-nodpi', 'lernyva_logo.png'),brandIcon512);
   const adaptive = `<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_launcher_background"/>
-    <foreground android:drawable="@drawable/bilvion_logo_foreground"/>
+    <foreground android:drawable="@drawable/lernyva_logo_foreground"/>
 </adaptive-icon>
 `;
   const foreground = `<?xml version="1.0" encoding="utf-8"?>
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:drawable="@drawable/bilvion_logo" android:inset="13%"/>
+    android:drawable="@drawable/lernyva_logo" android:inset="13%"/>
 `;
-  await writeFile(resolve(res, 'drawable', 'bilvion_logo_foreground.xml'), foreground);
+  await writeFile(resolve(res, 'drawable', 'lernyva_logo_foreground.xml'), foreground);
   for (const name of ['ic_launcher.xml', 'ic_launcher_round.xml']) {
     await writeFile(resolve(res, 'mipmap-anydpi-v26', name), adaptive);
   }
@@ -69,7 +69,7 @@ export async function configureAndroid(androidRoot = resolve(mobileRoot, 'androi
   if (!theme.includes('windowSplashScreenAnimatedIcon')) {
     theme = theme.replace(launch, launch + `
         <item name="windowSplashScreenBackground">#0D1931</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/bilvion_logo_foreground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/lernyva_logo_foreground</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>`);
     theme = theme.replace('<item name="android:background">@drawable/splash</item>', '<item name="android:windowBackground">#0D1931</item>');
   }

@@ -1,4 +1,4 @@
-# BILVION Focus 15.0.1 — gerçek Android bakım denetimi
+# Lernyva 15.0.1 — gerçek Android bakım denetimi
 
 ## 15.0 emülatör arşivi (17 Aralık 2026)
 - Arşiv CRC doğrulaması başarılı. API 37, 1080×2400, 420 dpi.

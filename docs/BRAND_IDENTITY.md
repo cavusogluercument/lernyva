@@ -37,8 +37,9 @@ Do not create separate apps or duplicate user stores for these areas.
 3. Do not rename localStorage, IndexedDB, OPFS, SQLite/D1 tables, user IDs, backup formats, migration IDs, API routes, encryption keys or user-data cache namespaces as part of a cosmetic rebrand. A versioned service-worker shell cache may be rotated only after the new static asset set installs successfully; it must contain application assets only, never user records.
 4. Do not clear browser storage, uninstall/reinstall Android, reset databases or run destructive migrations.
 5. Keep existing export/import formats backward-compatible. Any future schema change must be additive, versioned, tested against old backups and provide a rollback/recovery path.
-6. Keep the repository slug and existing public URLs stable until every workflow, badge, deployment and external integration has been migrated. A repository rename is not needed to change the customer-facing brand.
+6. Keep the repository slug and existing public URLs stable until every workflow, badge, deployment and external integration has been migrated. The repository slug is now `lernyva`. Existing deployed integrations should be migrated independently without resetting their data.
 7. Keep the old app identity recognizable in internal migration notes where needed, but do not show the old brand in new user-facing screens once the new identity rollout is complete.
+8. Existing persisted keys, Android package identity, backup format markers, compatibility HTTP headers and historical QA archive filenames intentionally retain their legacy spelling. New build variables use `LERNYVA_` with legacy environment-variable aliases where needed; new installation templates use Lernyva names. Existing deployed Worker and D1 instances must not be recreated or reset just for branding.
 
 ## Visual identity direction
 
@@ -54,7 +55,7 @@ Do not create separate apps or duplicate user stores for these areas.
 ## Release gates
 
 - Verify every user-facing brand surface in web, PWA install prompts, Android launcher, splash screen, notifications, widgets, settings, backup/restore and store listing.
-- Generate and test real icon assets at all required densities; do not ship the previous BILVION monogram under the new name.
+- Generate and test real icon assets at all required densities; do not ship the previous legacy monogram under the new name.
 - Run web QA, Android unit tests, browser smoke tests, debug APK/AAB build checks and a physical-device upgrade test.
 - Verify that an existing signed installation upgrades in place and retains tasks, sessions, notes, PDFs, flashcards, exam results and backups.
 - Keep production release blocked until signing, privacy policy, store disclosures, physical-device checks and accessibility checks are complete.

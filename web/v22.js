@@ -1,5 +1,5 @@
 'use strict';
-const V22=BILVIONVoyager,VOYAGER_KEY22='bilvion-voyager-v22';
+const V22=LERNYVAVoyager,VOYAGER_KEY22='bilvion-voyager-v22';
 let v22;try{v22=V22.sanitize(JSON.parse(localStorage.getItem(VOYAGER_KEY22)||'{}'))}catch{v22=V22.sanitize({})}
 let project22='',topic22='',page22=0,planPage22=0,bulkPreview22=null,routePreview22=null,resources22=[],resourceLoad22=0;
 const label22={new:'Başlanmadı',working:'Çalışılıyor',review:'Tekrar gerekli',done:'Tamamlandı',archived:'Arşivde',high:'Yüksek',normal:'Normal',low:'Düşük'};

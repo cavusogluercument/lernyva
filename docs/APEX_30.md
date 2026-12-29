@@ -1,4 +1,4 @@
-# BILVION Focus 30.0 — APEX
+# Lernyva 30.0 — APEX
 
 ## Research and gap analysis
 

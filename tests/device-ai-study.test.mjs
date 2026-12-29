@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../web/device-ai-core.js',import.meta.url),'utf8');
 const context={};vm.runInNewContext(source,context);
-const ai=context.BILVIONDeviceAI;
+const ai=context.LERNYVADeviceAI;
 assert.ok(ai,'device AI core is exposed');
 const sourceText='Surfaktan alveollerin yüzey gerilimini azaltır. Prematüre bebeklerde surfaktan eksikliği alveoler kollapsa ve solunum sıkıntısına yol açabilir. Tedavide solunum desteği ve uygun hastada surfaktan replasmanı değerlendirilir.';
 const prepared=ai.studyBuild(sourceText,'Yenidoğan · RDS');
@@ -26,7 +26,7 @@ console.log('PASS source-grounded study generation: bounded input, stable source
 
 import {readFileSync as readCore} from 'node:fs';
 const coreContext={};vm.runInNewContext(readCore(new URL('../web/device-ai-core.js',import.meta.url),'utf8'),coreContext);
-const pageAI=coreContext.BILVIONDeviceAI;
+const pageAI=coreContext.LERNYVADeviceAI;
 const pagePayload=pageAI.studyBuildPages([{page:4,text:'Surfaktan alveollerin yüzey gerilimini azaltır. Prematüre bebeklerde surfaktan eksikliği alveoler kollapsa yol açabilir.'},{page:9,text:'Solunum desteği klinik duruma göre planlanır. Uygun hastada surfaktan replasmanı değerlendirilir.'}],'Yenidoğan');
 assert.deepEqual(Array.from(pagePayload.sources,x=>x.page),[4,4,9,9]);
 const pageResult=pageAI.studyValidate({text:JSON.stringify({summary:[{text:'Surfaktan yüzey gerilimini azaltır.',sourceId:'S1'}],questions:[{question:'Surfaktanın etkisi nedir?',sourceId:'S3'}]})},pagePayload);

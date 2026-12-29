@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 await import('../native/android-exam-core.js');
-const c=globalThis.BilvionExamCore;
+const c=globalThis.LernyvaExamCore;
 test('exam presets and readiness validate actual bank size, active exam and limits',()=>{
  assert.equal(c.presets.length,4);assert.equal(c.setup({mode:'paper',count:10,minutes:15}).ok,true);
  assert.deepEqual(c.setup({mode:'bank',count:10,minutes:15,bankSize:9}),{ok:false,reason:'bank'});

@@ -1,7 +1,7 @@
 'use strict';
 let v16;try{v16=JSON.parse(localStorage.getItem('bilvion-momentum-v16')||'{}')||{}}catch{v16={}}
 if(typeof v16!=='object'||Array.isArray(v16))v16={};
-v16.journal=BILVIONMomentum.sanitizeJournal(v16.journal);v16.seat=['window','center','corner'].includes(v16.seat)?v16.seat:'center';
+v16.journal=LERNYVAMomentum.sanitizeJournal(v16.journal);v16.seat=['window','center','corner'].includes(v16.seat)?v16.seat:'center';
 function save16(){try{localStorage.setItem('bilvion-momentum-v16',JSON.stringify(v16))}catch{toast('Yerel kayıt saklanamadı. Yedek al.')}}
 const seatLabels16={window:'Pencere kenarı',center:'Orta salon',corner:'Sessiz köşe'};
 function renderSeat16(){const label=seatLabels16[v16.seat];$('immersiveStage10').dataset.seat16=v16.seat;$('seatBadge16').textContent=label+' · Masam';$('seatStatus16').textContent=label+' seçili. Bu kişisel bir masa görünümüdür.';qa('[data-seat16]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.seat16===v16.seat)))}
@@ -9,7 +9,7 @@ qa('[data-seat16]').forEach(b=>b.onclick=()=>{v16.seat=b.dataset.seat16;save16()
 let selectedDay16=day(),heatRows16=[],journalIds16=null,routePreview16=null;
 function renderHeat16(){
  const n=Number($('momentumRange16').value)||30,keys=Array.from({length:n},(_,i)=>day(addDays(new Date(),i-n+1)));
- heatRows16=BILVIONMomentum.dailyStats(keys,data.sessions);if(!keys.includes(selectedDay16))selectedDay16=keys.at(-1);
+ heatRows16=LERNYVAMomentum.dailyStats(keys,data.sessions);if(!keys.includes(selectedDay16))selectedDay16=keys.at(-1);
  const total=heatRows16.reduce((a,r)=>a+r.minutes,0),active=heatRows16.filter(r=>r.minutes>0).length,max=Math.max(0,...heatRows16.map(r=>r.minutes));
  $('momentumTotal16').textContent=total+' dk';$('momentumDays16').textContent=active+' / '+n;$('momentumBest16').textContent=max+' dk';$('momentumAvg16').textContent=(active?Math.round(total/active):0)+' dk';
  $('momentumHeat16').replaceChildren(...heatRows16.map(r=>{const ratio=r.minutes/Math.max(1,data.settings.goal),level=!r.minutes?0:ratio<.25?1:ratio<.5?2:ratio<1?3:4,b=el('button','heat-day16 level'+level+(r.day===selectedDay16?' selected':''));b.setAttribute('aria-pressed',String(r.day===selectedDay16));b.setAttribute('aria-label',fmtDay(parseDay(r.day))+': '+r.minutes+' dakika, '+r.count+' seans');b.append(el('small','',fmtDay(parseDay(r.day))),el('b','',r.minutes+' dk'));b.onclick=()=>{selectedDay16=r.day;renderHeat16()};return b}));
@@ -24,7 +24,7 @@ function routeCandidates16(){
  list.push({title:v2.exam+' · Konu çalışması',subject:v2.exam,duration:25},{title:v2.exam+' · Soru çözümü',subject:v2.exam,duration:25},{title:'Günün kısa değerlendirmesi',subject:'Öğrenme',duration:10},{title:'Derin odak çalışması',subject:'Odak',duration:50});
  return list;
 }
-function proposeRoute16(){return BILVIONMomentum.route({start:$('momentumStart16').value,window:Number($('momentumWindow16').value),blocks:byDay(day()),items:routeCandidates16()})}
+function proposeRoute16(){return LERNYVAMomentum.route({start:$('momentumStart16').value,window:Number($('momentumWindow16').value),blocks:byDay(day()),items:routeCandidates16()})}
 function renderRoute16(list){$('momentumRoute16').replaceChildren(...(list.length?list.map(r=>{let row=el('div','route-row16'),meta=el('div');meta.append(el('b','',r.title),el('small','',r.subject+' · '+r.duration+' dk'));row.append(el('span','route-time16',r.time),meta);return row}):[el('div','empty','Bu zaman aralığında yeni bir çakışmasız blok önerilemedi.')]));$('momentumAdd16').disabled=!list.length}
 $('momentumRouteForm16').onsubmit=e=>{e.preventDefault();try{routePreview16={day:day(),rows:proposeRoute16()};renderRoute16(routePreview16.rows);$('momentumRouteStatus16').textContent=routePreview16.rows.reduce((n,r)=>n+r.duration,0)+' dk önerildi. Mevcut bloklar ve aradaki küçük molalar hesaba katıldı.'}catch(e){routePreview16=null;renderRoute16([]);$('momentumRouteStatus16').textContent=e.message}};
 for(let id of ['momentumStart16','momentumWindow16'])$(id).oninput=()=>{routePreview16=null;$('momentumAdd16').disabled=true;$('momentumRouteStatus16').textContent='Zaman aralığı değişti; yeniden önizle.'};
@@ -44,7 +44,7 @@ const now16=new Date(),start16=Math.min(1425,Math.ceil((now16.getHours()*60+now1
 const priorMomentumRender16=render;render=function(){priorMomentumRender16();if($('momentum').classList.contains('active'))renderMomentum16()};
 const priorSnapshot16=snapshot,priorValidate16=validateBackup,priorMerge16=mergeBackup;
 snapshot=function(){const p=priorSnapshot16();p.momentum={journal:v16.journal,seat:v16.seat};return p};
-validateBackup=function(p){const out=priorValidate16(p);out.momentum={journal:BILVIONMomentum.sanitizeJournal(p.momentum?.journal),seat:['window','center','corner'].includes(p.momentum?.seat)?p.momentum.seat:null};return out};
+validateBackup=function(p){const out=priorValidate16(p);out.momentum={journal:LERNYVAMomentum.sanitizeJournal(p.momentum?.journal),seat:['window','center','corner'].includes(p.momentum?.seat)?p.momentum.seat:null};return out};
 mergeBackup=function(p){priorMerge16(p);let existing=new Set(v16.journal.map(j=>j.id)),sessionIds=new Set(data.sessions.map(s=>s.id)),missing=(p.momentum?.journal||[]).filter(j=>sessionIds.has(j.id)&&!existing.has(j.id));mergeList(v16.journal,missing.slice(0,Math.max(0,2000-v16.journal.length)));save16();renderJournal16()};
 renderMomentum16();
 const launchView16=new URLSearchParams(location.search).get('view');if(['immersiveLibrary','immersiveExam','momentum','planner','home'].includes(launchView16))navigate(launchView16);

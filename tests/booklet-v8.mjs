@@ -13,5 +13,5 @@ assert.equal(b.extracts.length,8);assert.equal(b.sources.length,2);
 assert.ok(b.extracts.every(x=>pages.some(p=>x.source===p.source&&x.page===p.page&&p.text.includes(x.text))));
 assert.ok(b.questions.some(q=>q.kind==='mcq'));assert.ok(b.questions.some(q=>q.kind==='cloze'));assert.ok(b.questions.some(q=>q.kind==='truefalse'));assert.ok(b.questions.some(q=>q.kind==='open'));assert.ok(b.questions.some(q=>q.kind==='matching'));
 for(let q of b.questions){assert.ok(q.ref.includes('s.'));if(q.kind==='mcq'){assert.equal(new Set(q.options).size,4);assert.ok(q.options.includes(q.answer));}if(q.kind==='matching'){assert.equal(q.matching.pairs.length,3);assert.equal(q.matching.refs.length,3)}}
-for(const layout of ['study','exam','summary']){let bytes=makeBookletPDF(b,{layout,fontSize:11,evidence:true});assert.ok(bytes.length>10000);assert.equal(Buffer.from(bytes.slice(0,8)).toString(),'%PDF-1.7');fs.writeFileSync(path.join(os.tmpdir(),'bilvion-test-'+layout+'.pdf'),bytes)}
+for(const layout of ['study','exam','summary']){let bytes=makeBookletPDF(b,{layout,fontSize:11,evidence:true});assert.ok(bytes.length>10000);assert.equal(Buffer.from(bytes.slice(0,8)).toString(),'%PDF-1.7');fs.writeFileSync(path.join(os.tmpdir(),'lernyva-test-'+layout+'.pdf'),bytes)}
 console.log('PASS multi-document sources, exact page attribution, five formats, three PDF layouts');

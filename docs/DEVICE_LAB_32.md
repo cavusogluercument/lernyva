@@ -1,4 +1,4 @@
-# BILVION 32.0 — Android recovery and device validation
+# Lernyva 32.0 — Android recovery and device validation
 
 Migration: new measurements use a new 32.0 report. Previously saved reports remain in the local comparison list; imported 31.0 reports are supported.
 

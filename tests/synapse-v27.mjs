@@ -1,5 +1,5 @@
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const ctx=vm.createContext({Date,Math,JSON});vm.runInContext(fs.readFileSync('web/viva-core.js','utf8'),ctx);vm.runInContext(fs.readFileSync('web/voice-core.js','utf8'),ctx);const S=vm.runInContext(fs.readFileSync('web/synapse-core.js','utf8')+'\nBILVIONSynapse',ctx);
+const ctx=vm.createContext({Date,Math,JSON});vm.runInContext(fs.readFileSync('web/viva-core.js','utf8'),ctx);vm.runInContext(fs.readFileSync('web/voice-core.js','utf8'),ctx);const S=vm.runInContext(fs.readFileSync('web/synapse-core.js','utf8')+'\nLERNYVASynapse',ctx);
 const now=new Date(2026,11,14,12).getTime(),today=S.dayAt(now),yesterday=S.plus(today,-1),future=S.plus(today,5);
 const q=S.question({question:'Protein sentezleyen yapı?',answer:'Ribozom',options:['Ribozom','Çekirdek','Golgi','Lizozom'],topic:'Biyoloji',source:'Ders PDF',evidence:'Ribozom protein sentezler.'});
 const card={id:'card1',question:q.question,answer:q.answer,topic:'Biyoloji',due:today,interval:2};

@@ -1,5 +1,5 @@
 'use strict';
-const BILVIONAtlas=(()=>{
+const LERNYVAAtlas=(()=>{
  const safe=(v,n)=>typeof v==='string'?v.slice(0,n):'';
  const limit=10000;
  const pnum=(v)=>Number.isInteger(v)&&v>=1&&v<=limit;

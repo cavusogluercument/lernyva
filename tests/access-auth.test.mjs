@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {verifyAccess,config} from '../worker/access-auth.mjs';
 import worker from '../worker/index.mjs';
-const env={ACCESS_TEAM_DOMAIN:'https://bilvion-qa.cloudflareaccess.com',ACCESS_AUDIENCE:'a'.repeat(64),ACCESS_OWNER_EMAIL:'owner@bilvion.test',DB:{}};
+const env={ACCESS_TEAM_DOMAIN:'https://lernyva-qa.cloudflareaccess.com',ACCESS_AUDIENCE:'a'.repeat(64),ACCESS_OWNER_EMAIL:'owner@lernyva.test',DB:{}};
 const now=Math.floor(Date.now()/1000);
 const keypair=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
 const jwk=await crypto.subtle.exportKey('jwk',keypair.publicKey);
@@ -13,14 +13,14 @@ async function sign(payload=body,h=header){
  const text=enc(h)+'.'+enc(payload);
  return text+'.'+b64(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',keypair.privateKey,new TextEncoder().encode(text)));
 }
-const req=(t,extra={})=>new Request('https://bilvion.example/api/status',{headers:{...(t?{'cf-access-jwt-assertion':t}:{}),...extra}});
+const req=(t,extra={})=>new Request('https://lernyva.example/api/status',{headers:{...(t?{'cf-access-jwt-assertion':t}:{}),...extra}});
 let fetched=0;
 const fetcher=async(url,options)=>{fetched++;assert.equal(url,env.ACCESS_TEAM_DOMAIN+'/cdn-cgi/access/certs');assert.equal(options.redirect,'error');return Response.json({keys:[{...jwk,kid:header.kid}]})};
 const verify=t=>verifyAccess(req(t),env,{fetcher,now});
 const good=await sign();
 assert.equal(await verify(good),'access:verified-owner');
 assert.equal(await verifyAccess(req(null,{'oai-authenticated-user-id':'owner','cf-access-authenticated-user-email':body.email}),env,{fetcher,now}),null);
-assert.equal(await verify(await sign({...body,email:'other@bilvion.test'})),null);
+assert.equal(await verify(await sign({...body,email:'other@lernyva.test'})),null);
 assert.equal(await verify(await sign({...body,exp:now})),null);
 assert.equal(await verify(await sign({...body,nbf:now+90})),null);
 assert.equal(await verify(await sign({...body,iat:now+90})),null);
@@ -38,6 +38,6 @@ const original=globalThis.fetch;globalThis.fetch=fetcher;
 try{
  let r=await worker.fetch(req(null,{'oai-authenticated-user-id':'verified-owner'}),env);assert.equal(r.status,403);
  r=await worker.fetch(req(good,{'oai-authenticated-user-id':'attacker'}),env);assert.equal(r.status,200);assert.deepEqual(await r.json(),{ai:false,social:true});
- r=await worker.fetch(new Request('https://bilvion.example/api/backup',{method:'POST',headers:{'cf-access-jwt-assertion':good,Origin:'https://evil.invalid'},body:'{}'}),env);assert.equal(r.status,403);
+ r=await worker.fetch(new Request('https://lernyva.example/api/backup',{method:'POST',headers:{'cf-access-jwt-assertion':good,Origin:'https://evil.invalid'},body:'{}'}),env);assert.equal(r.status,403);
 }finally{globalThis.fetch=original}
 console.log('PASS signed owner token, wrong owner/issuer/audience/time, tampered signature, forged ChatGPT header, missing configuration, unknown key, authenticated API and CSRF');

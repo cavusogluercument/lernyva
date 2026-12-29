@@ -1,5 +1,5 @@
 import vm from 'node:vm';import fs from 'node:fs';import assert from 'node:assert/strict';
-const N=vm.runInNewContext(fs.readFileSync('web/nexus-core.js','utf8')+'\nBILVIONNexus');
+const N=vm.runInNewContext(fs.readFileSync('web/nexus-core.js','utf8')+'\nLERNYVANexus');
 const b=(tasks=[],notes='')=>({format:'bilvion-focus-backup-v1',core:{tasks,cards:[],sessions:[],notes,settings:{goal:120}},planner:{blocks:[],reviews:[]},learning:{mocks:[],dates:{},completed:{}},viva:{history:[],custom:[],active:null}});
 const l=b([{id:'a',title:'Local',done:false},{id:'b',title:'B'}],'Local text'),c=b([{id:'a',title:'Cloud edit',done:true},{id:'c',title:'C'}],'Cloud text');l.learning.completed.YKS=['TYT Türkçe'];c.learning.completed.YKS=['TYT Matematik'];l.learning.dates.YKS='2026-12-20';c.learning.dates.YKS='2026-12-22';
 const p=N.plan(l,c,l,c);assert.equal(p.total.localOnly,1);assert.equal(p.total.cloudOnly,1);assert.equal(p.unresolved,3);

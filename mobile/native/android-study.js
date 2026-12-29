@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- const core=globalThis.BilvionStudyCore,$=id=>document.getElementById(id),tr=(a,b)=>document.documentElement.lang==='en'?b:a;
+ const core=globalThis.LernyvaStudyCore,$=id=>document.getElementById(id),tr=(a,b)=>document.documentElement.lang==='en'?b:a;
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
  const btn=(text,fn,cls='btn')=>{const b=make('button',cls,text);b.type='button';b.onclick=fn;return b};
  const key='bilvion-study-roadmap-v1',sceneKey='bilvion-study-scene-v1';

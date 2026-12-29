@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import '../native/android-dashboard-core.js';
-const core=globalThis.BilvionDashboardCore;
+const core=globalThis.LernyvaDashboardCore;
 const now=new Date(2026,11,16,15,30);
 const session=(id,day,minutes,task='Konu')=>({id,day,minutes,task});
 

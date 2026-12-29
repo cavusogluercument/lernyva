@@ -5,7 +5,7 @@ import {stat,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
-const root=process.env.BILVION_AUDIT_WEB_ROOT?resolve(process.env.BILVION_AUDIT_WEB_ROOT):fileURLToPath(new URL('../public/',import.meta.url));
+const root=(process.env.LERNYVA_AUDIT_WEB_ROOT||process.env.BILVION_AUDIT_WEB_ROOT)?resolve((process.env.LERNYVA_AUDIT_WEB_ROOT||process.env.BILVION_AUDIT_WEB_ROOT)):fileURLToPath(new URL('../public/',import.meta.url));
 const out=resolve(process.argv[2]||'audit-web');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webmanifest':'application/manifest+json'};
 const server=createServer(async(req,res)=>{
@@ -17,7 +17,7 @@ await mkdir(out,{recursive:true});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser;const errors=[],results=[],menuCaptures=[],menuChecks=[];
 try{
- browser=await chromium.launch({executablePath:process.env.BILVION_CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+ browser=await chromium.launch({executablePath:(process.env.LERNYVA_CHROMIUM_PATH||process.env.BILVION_CHROMIUM_PATH)||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
  const context=await browser.newContext({viewport:{width:412,height:915},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'});
  await context.addInitScript(()=>{
   const ok=async()=>({});
@@ -28,7 +28,7 @@ try{
  await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'load'});
  await page.locator('.android-actions').waitFor();
  const views=await page.locator('.view').evaluateAll(es=>es.map(e=>({id:e.id,title:e.querySelector('h1')?.textContent.trim()||e.id,tabs:[...e.querySelectorAll('[data-workspace-tab]')].map(b=>({index:b.dataset.workspaceTab,label:b.textContent.trim()}))})));
- const routeCatalog=await page.evaluate(()=>typeof BilvionAndroidRoutes==='object'?{public:BilvionAndroidRoutes.public,retired:BilvionAndroidRoutes.retired,open:BilvionAndroidRoutes.catalog()}:null);
+ const routeCatalog=await page.evaluate(()=>typeof LernyvaAndroidRoutes==='object'?{public:LernyvaAndroidRoutes.public,retired:LernyvaAndroidRoutes.retired,open:LernyvaAndroidRoutes.catalog()}:null);
  if(!routeCatalog||views.some(v=>!routeCatalog.open.includes(v.id))||views.length!==routeCatalog.open.length)throw Error('Unexpected Android route inventory');
  const setTheme=async light=>{await page.evaluate(light=>{if(document.body.classList.contains('light')!==light)document.getElementById('themeBtn').click()},light);};
  const show=async id=>{await page.evaluate(id=>{navigate(id);window.scrollTo(0,0)},id);await page.waitForFunction(id=>document.querySelector('.view.active')?.id===id,id);await page.waitForTimeout(90);};
@@ -78,9 +78,9 @@ try{
  });
  const closeMenu=()=>page.evaluate(()=>{if(document.getElementById('sidebar').classList.contains('open'))document.getElementById('navShade17').click()});
  const newMenu=flatMenu||await page.locator('.android-menu-group-card').count()===5;
- const full=process.env.BILVION_AUDIT_FULL==='1';
+ const full=(process.env.LERNYVA_AUDIT_FULL||process.env.BILVION_AUDIT_FULL)==='1';
  if(full)await mkdir(resolve(out,'full-dark'),{recursive:true});
- const menuOnly=process.env.BILVION_MENU_ONLY==='1';
+ const menuOnly=(process.env.LERNYVA_MENU_ONLY||process.env.BILVION_MENU_ONLY)==='1';
  for(const theme of ['dark','light']){
   await setTheme(theme==='light');await mkdir(resolve(out,theme),{recursive:true});
   for(const v of menuOnly?[]:targets){await showTarget(v);const name=v.file.replace(/[^a-zA-Z0-9_-]/g,'_');const file=resolve(out,theme,name+'.png');await page.screenshot({path:file,animations:'disabled'});results.push({...v,theme,...await measure()});if(full&&theme==='dark')await page.screenshot({path:resolve(out,'full-dark',name+'.png'),fullPage:true,animations:'disabled'});}

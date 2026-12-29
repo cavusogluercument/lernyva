@@ -1,4 +1,4 @@
-# BILVION Focus 2.2.0 — Ürün ve arayüz denetimi
+# Lernyva 2.2.0 — Ürün ve arayüz denetimi
 
 ## Ürün kararları
 

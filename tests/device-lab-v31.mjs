@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
-const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('web/device-lab-core.js','utf8'),ctx);const L=ctx.BILVIONDeviceLab;
+const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync('web/device-lab-core.js','utf8'),ctx);const L=ctx.LERNYVADeviceLab;
 assert.equal(L.platform('Mozilla Android 14 Chrome/135.0',5).os,'Android');assert.equal(L.platform('iPhone CriOS/130.0',5).os,'iOS/iPadOS');assert.equal(L.platform('Macintosh Safari Version/18.0',5).os,'iOS/iPadOS');assert.equal(L.platform('Windows NT 10 Chrome/131 Edg/131',0).browser,'Edge');
 assert.equal(L.adapterClass({description:'SwiftShader Device (Subzero)'}),'software');assert.equal(L.adapterClass({vendor:'nvidia',fallback:true}),'software');assert.equal(L.adapterClass({vendor:'nvidia',description:'RTX 4060'}),'hardware-reported');assert.equal(L.adapterClass({vendor:''}),'unknown');
 let values=Uint32Array.from({length:L.GPU_N},(_,i)=>L.expected(i));assert.equal(L.mismatch(values),0);values[2500]^=1;assert.equal(L.mismatch(values),1);

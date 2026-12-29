@@ -1,6 +1,6 @@
 import {verifyAccess} from './access-auth.mjs';
 import {route} from './backend.mjs';
-const deny=()=>Response.json({error:'Bağımsız BILVION hesabı ile giriş gerekli.'},{status:403,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+const deny=()=>Response.json({error:'Bağımsız Lernyva hesabı ile giriş gerekli.'},{status:403,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
 export default {
  async fetch(request,env){
   const url=new URL(request.url);

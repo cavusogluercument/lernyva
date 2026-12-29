@@ -1,5 +1,5 @@
 'use strict';
-const BILVIONCore7=(()=>{
+const LERNYVACore7=(()=>{
  const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
  const numeric=(n)=>Number.isFinite(Number(n))?Math.max(0,Number(n)):0;
  function compileReport(state,from,to){

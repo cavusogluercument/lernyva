@@ -5,7 +5,7 @@ import {stat,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,sep,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
-const root=process.env.BILVION_AUDIT_WEB_ROOT?resolve(process.env.BILVION_AUDIT_WEB_ROOT):fileURLToPath(new URL('../public/',import.meta.url));
+const root=(process.env.LERNYVA_AUDIT_WEB_ROOT||process.env.BILVION_AUDIT_WEB_ROOT)?resolve((process.env.LERNYVA_AUDIT_WEB_ROOT||process.env.BILVION_AUDIT_WEB_ROOT)):fileURLToPath(new URL('../public/',import.meta.url));
 const out=resolve(process.argv[2]||'audit-adaptive');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webmanifest':'application/manifest+json'};
 const server=createServer(async(req,res)=>{
@@ -17,7 +17,7 @@ await mkdir(out,{recursive:true});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser;const errors=[],results=[],menuCaptures=[],menuChecks=[];
 try{
- browser=await chromium.launch({executablePath:process.env.BILVION_CHROMIUM_PATH||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+ browser=await chromium.launch({executablePath:(process.env.LERNYVA_CHROMIUM_PATH||process.env.BILVION_CHROMIUM_PATH)||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
  const context=await browser.newContext({viewport:{width:412,height:915},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'});
  await context.addInitScript(()=>{
   const ok=async()=>({});

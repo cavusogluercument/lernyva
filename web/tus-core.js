@@ -1,5 +1,5 @@
 'use strict';
-var BILVIONTUS=(()=>{
+var LERNYVATUS=(()=>{
  const groups=Object.freeze([
   {id:'basic',name:'Temel Bilimler',subjects:[
    ['anatomy','Anatomi'],['physiology','Fizyoloji'],['biochemistry','Biyokimya'],['microbiology','Tıbbi Mikrobiyoloji'],['pathology','Patoloji'],['pharmacology','Farmakoloji'],['histology','Histoloji ve Embriyoloji'],['medical-biology','Tıbbi Biyoloji ve Genetik']

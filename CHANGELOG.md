@@ -40,7 +40,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## Android 16.0.0 (versionCode 28)
 
 ### Added
-- Bilvion Technology branding and the Bilvion Assistant: five styles, on-device CPU model or explicit-consent central AI, conversation history, notes/cards and reports.
+- Lernyva branding and the Lernyva Assistant: five styles, on-device CPU model or explicit-consent central AI, conversation history, notes/cards and reports.
 - Native Android speech: dictation (never sent automatically), read-aloud and stop.
 - Optional photo questions: on-device JPEG re-encoding with a size limit, explicit consent, gateway moderation, global quota and a configuration flag. The default APK does not enable internet-based generative chat.
 

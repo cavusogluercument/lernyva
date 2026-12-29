@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- const core=globalThis.BilvionExamCore,$=id=>document.getElementById(id),t=(tr,en)=>document.documentElement.lang==='en'?en:tr;
+ const core=globalThis.LernyvaExamCore,$=id=>document.getElementById(id),t=(tr,en)=>document.documentElement.lang==='en'?en:tr;
  const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
  const copy=(e,tr,en)=>{e.dataset.langTr=tr;e.dataset.langEn=en;e.textContent=t(tr,en);return e};
  const btn=(tr,en,fn,cls='btn')=>{const b=copy(make('button',cls),tr,en);b.type='button';b.onclick=fn;return b};
@@ -117,7 +117,7 @@
  const oldClose=$('hallClose10').onclick;$('hallClose10').onclick=()=>{if(!hallState10()||confirm(t('Salondan çıkarsan sınav süresi işlemeye devam edecek. Çıkmak istiyor musun?','The exam clock will keep running if you leave. Exit the room?')))oldClose()};
  // Background time is still part of the exam deadline; do not falsely attribute it to a question.
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(metaActive11)captureVisit11()}else if(hall.classList.contains('open')&&hallState10()&&metaActive11)enterVisit11(hallState10().index)});
- const preflight=$('preflight11');const small=preflight.querySelector('.preflight-card11 > small');copy(small,'BILVION kişisel sınav provasıdır; resmî sınav veya gözetmen sistemi değildir.','BILVION is a personal practice environment, not an official or proctored exam.');
+ const preflight=$('preflight11');const small=preflight.querySelector('.preflight-card11 > small');copy(small,'Lernyva kişisel sınav provasıdır; resmî sınav veya gözetmen sistemi değildir.','Lernyva is a personal practice environment, not an official or proctored exam.');
  // Search/plan and practice exams all lead to the same single context.
  const optical=$('simulator').querySelector('.android-context-actions button');if(optical){copy(optical,'Sınav salonuna gir','Enter exam hall');optical.classList.add('primary')}
  const planTools=$('androidPlanTools');if(planTools)planTools.append(btn('Sınav salonu','Exam hall',()=>navigate('immersiveExam')));

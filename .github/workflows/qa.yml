@@ -1,4 +1,4 @@
-name: BILVION Focus QA
+name: Lernyva QA
 on:
   push:
     branches: [main]

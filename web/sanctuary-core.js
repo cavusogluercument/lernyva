@@ -1,5 +1,5 @@
 'use strict';
-const BILVIONSanctuary=(()=>{
+const LERNYVASanctuary=(()=>{
  const tracks=Object.freeze(['room','rain','pages','clock','brown','air']);
  const presets=Object.freeze({
   quiet:{label:'Sessiz okuma',place:'classic',theme:'day',seat:'center',levels:{room:26,rain:0,pages:18,clock:0,brown:0,air:0}},

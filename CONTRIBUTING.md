@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in BILVION Focus. This is a personal project, but issues and pull requests are welcome.
+Thanks for your interest in Lernyva. This is a personal project, but issues and pull requests are welcome.
 
 ## Setup
 
@@ -28,7 +28,7 @@ npm run android:both
 
 1. Branch from `main` (`feat/...`, `fix/...`, `docs/...`).
 2. Keep changes focused, and add or update tests for behavior changes.
-3. Run the commands above. CI runs the same checks (`BILVION Focus QA` and `BILVION Focus Android`).
+3. Run the commands above. CI runs the same checks (`Lernyva QA` and `Lernyva Android`).
 4. Describe what changed and how you checked it. Report test results honestly: a passing synthetic test is not a physical-device validation.
 
 ## Ground rules

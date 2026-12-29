@@ -7,8 +7,8 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
 import {CPU_MODELS} from '../native/android-cpu-core.mjs';
-const model=process.env.BILVION_CPU_TEST_MODEL;
-if(!model)throw Error('BILVION_CPU_TEST_MODEL must point to exact official Qwen GGUF file');
+const model=(process.env.LERNYVA_CPU_TEST_MODEL||process.env.BILVION_CPU_TEST_MODEL);
+if(!model)throw Error('LERNYVA_CPU_TEST_MODEL must point to exact official Qwen GGUF file');
 const bytes=(await stat(model)).size;const CPU_MODEL=CPU_MODELS.find(m=>m.size===bytes);assert.ok(CPU_MODEL);
 const root=fileURLToPath(new URL('../public/',import.meta.url));
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.wasm':'application/wasm','.png':'image/png','.jpg':'image/jpeg'};
@@ -20,8 +20,8 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser,context,profile;
 try{
- const opts={executablePath:process.env.BILVION_CHROMIUM_PATH,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'],viewport:{width:412,height:915},isMobile:true,hasTouch:true};
- profile=await mkdtemp(resolve(process.env.BILVION_CPU_PROFILE_ROOT||'../.local-build','cpu-profile-'));
+ const opts={executablePath:(process.env.LERNYVA_CHROMIUM_PATH||process.env.BILVION_CHROMIUM_PATH),args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'],viewport:{width:412,height:915},isMobile:true,hasTouch:true};
+ profile=await mkdtemp(resolve((process.env.LERNYVA_CPU_PROFILE_ROOT||process.env.BILVION_CPU_PROFILE_ROOT)||'../.local-build','cpu-profile-'));
  context=await chromium.launchPersistentContext(profile,opts);
  await context.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined,configurable:true}));
  const page=await context.newPage(),errors=[],requests=[];
@@ -46,7 +46,7 @@ try{
  console.log('REAL GENERATED',JSON.stringify(result));
  assert.match(JSON.parse(result.text).answer,/4|four/i);
  assert.equal(result.model,CPU_MODEL.id);assert.ok(result.metrics.completionTokens>0);
- const shots=process.env.BILVION_CPU_SCREENSHOT_DIR;
+ const shots=(process.env.LERNYVA_CPU_SCREENSHOT_DIR||process.env.BILVION_CPU_SCREENSHOT_DIR);
  if(shots){await mkdir(shots,{recursive:true});await page.screenshot({path:resolve(shots,'cpu-model-ready.png'),fullPage:true});}
  await page.evaluate(()=>navigate('coach'));
  await page.locator('[data-ai-mode="tutor"]').click();

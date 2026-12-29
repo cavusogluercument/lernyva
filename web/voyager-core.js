@@ -1,5 +1,5 @@
 'use strict';
-const BILVIONVoyager=(()=>{
+const LERNYVAVoyager=(()=>{
  const limits=Object.freeze({projects:30,topics:500,perProject:200,planLinks:5000,sessionLinks:5000,preview:600});
  const statuses=['new','working','review','done','archived'], priorities=['high','normal','low'];
  const str=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'',id=x=>str(x,256);

@@ -1,7 +1,7 @@
 'use strict';
 // A single owned alarm. The UI supplies the latest durable timer state; native operations
 // are serialised so a slow schedule cannot outlive a subsequent pause/reset.
-globalThis.BilvionFocusCore = Object.freeze({
+globalThis.LernyvaFocusCore = Object.freeze({
   id: 7610001,
   channel: 'bilvion-focus-timer',
   create({ plugin, snapshot, enabled, onStatus, now = Date.now }) {
@@ -29,7 +29,7 @@ globalThis.BilvionFocusCore = Object.freeze({
         if (valid && timer.end > now()) {
           const focus = timer.mode === 'focus';
           const result = await plugin.schedule({notifications:[{
-            id, channelId:channel, title:'BILVION Focus',
+            id, channelId:channel, title:'Lernyva',
             body:focus?'Odak seansın tamamlandı. Mola zamanı.':'Molan tamamlandı. Yeni bir odak seansına hazır mısın?',
             smallIcon:'ic_stat_focus',iconColor:'#72B9FF',
             isExactNotification:exact,isExactMandatory:false,

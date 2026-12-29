@@ -1,5 +1,5 @@
 'use strict';
-const BILVIONSynapse=(()=>{
+const LERNYVASynapse=(()=>{
  const limits=Object.freeze({items:800,events:4000,mission:20});
  const str=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'',norm=x=>str(x,8000).replace(/[İIı]/g,'i').toLowerCase().normalize('NFKC').replace(/\s+/g,' ');
  const validDay=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
@@ -10,7 +10,7 @@ const BILVIONSynapse=(()=>{
  const grades=['again','hard','good'];
  const label={objective:'Nesnel soru',card:'Hafıza kartı',booklet:'Kitapçık',viva:'Viva öz değerlendirme',voiceSelf:'Sesli öz değerlendirme',voiceCloud:'Bulut AI tahmini',voiceDevice:'Cihaz AI tahmini',recall:'Synapse aktif hatırlama'};
  function question(raw,meta={}){
-  const q=BILVIONViva.canonical(raw,meta);if(!q)return null;
+  const q=LERNYVAViva.canonical(raw,meta);if(!q)return null;
   const opts=(q.options||[]).filter(x=>typeof x==='string'&&x.trim());
   // Only a unique answer exactly present among 2–8 options is graded automatically.
   const objective=opts.length>=2&&opts.length<=8&&new Set(opts.map(norm)).size===opts.length&&opts.includes(q.answer);
@@ -34,8 +34,8 @@ const BILVIONSynapse=(()=>{
   for(let c of cards){let e=get({...c,kind:'card'},{source:'Hafıza kartı · '+(c.topic||'Genel')});if(!e)continue;e.cardIds.add(c.id);const r=cardLast.get(c.id),d=validDay(c.due)?c.due:today;let old=e.channels.card;let at=dateTime(r?.day);if(!old||!old.due||d<old.due||d===old.due&&at>=old.at)e.channels.card={channel:'card',at,due:d,score:null,grade:r?.grade||null,result:null,source:'Hafıza kartı',note:r?'Son kart değerlendirmesi':'Henüz değerlendirilmedi',origin:'card'}}
   for(let a of input.attempts||[]){const at=asTime(a?.created);if(!Array.isArray(a?.results))continue;for(let q of a.results){if(!['correct','wrong','blank'].includes(q?.result))continue;const e=get({...q,kind:'mcq'},{source:q.source||a.name||'Soru bankası'}),correct=q.result==='correct';evidence(e,'objective',{at,score:correct?100:0,grade:correct?'good':'again',result:q.result,due:at?plus(dayAt(at),correct?7:0):today,source:a.name,origin:'exam'})}}
   for(let q of input.bookletWrong||[]){let e=get({...q,kind:q.matching?'matching':'open'},{source:q.ref||q.topic||'Kitapçık'});evidence(e,'booklet',{at:bookletLast.get(norm(q.topic))||0,due:today,grade:'again',source:q.ref||q.topic,note:'Kitapçık yanlış/eksik listesinde',origin:'booklet'})}
-  for(let h of input.vivaHistory||[]){if(!Array.isArray(h?.results)||!Array.isArray(h.questions))continue;h.results.forEach((r,i)=>{const q=h.questions[i];if(!q)return;const e=get(q);let score=BILVIONViva.score(r.ratings),at=asTime(r.at)||asTime(h.finished);if(score===null)return;evidence(e,'viva',{at,score,grade:score<70?'again':score<85?'hard':'good',due:dayAt(r.due)||plus(dayAt(at)||today,1),source:q.source,origin:'viva'})})}
-  for(let h of input.voiceHistory||[]){if(!Array.isArray(h?.results)||!Array.isArray(h.questions))continue;h.results.forEach((r,i)=>{let q=h.questions[i];if(!q||!r)return;let e=get(q),score=BILVIONVoice.score(r),at=asTime(r.at)||asTime(h.finished),method=r.method==='ai'?'voiceCloud':r.method==='device'?'voiceDevice':'voiceSelf';evidence(e,method,{at,score,grade:score===null?null:score<70?'again':score<85?'hard':'good',due:score===null?plus(dayAt(at)||today,1):plus(dayAt(at||now)||today,score<50?1:score<70?2:score<85?4:7),source:q.source,origin:method,note:score===null?'Puanlanmadı':''})})}
+  for(let h of input.vivaHistory||[]){if(!Array.isArray(h?.results)||!Array.isArray(h.questions))continue;h.results.forEach((r,i)=>{const q=h.questions[i];if(!q)return;const e=get(q);let score=LERNYVAViva.score(r.ratings),at=asTime(r.at)||asTime(h.finished);if(score===null)return;evidence(e,'viva',{at,score,grade:score<70?'again':score<85?'hard':'good',due:dayAt(r.due)||plus(dayAt(at)||today,1),source:q.source,origin:'viva'})})}
+  for(let h of input.voiceHistory||[]){if(!Array.isArray(h?.results)||!Array.isArray(h.questions))continue;h.results.forEach((r,i)=>{let q=h.questions[i];if(!q||!r)return;let e=get(q),score=LERNYVAVoice.score(r),at=asTime(r.at)||asTime(h.finished),method=r.method==='ai'?'voiceCloud':r.method==='device'?'voiceDevice':'voiceSelf';evidence(e,method,{at,score,grade:score===null?null:score<70?'again':score<85?'hard':'good',due:score===null?plus(dayAt(at)||today,1):plus(dayAt(at||now)||today,score<50?1:score<70?2:score<85?4:7),source:q.source,origin:method,note:score===null?'Puanlanmadı':''})})}
   for(let i of input.items||[]){let safe=cleanItem(i);if(safe){catalog.set(safe.id,safe.question);get(safe.question)}}
   for(let raw of input.events||[]){let r=cleanEvent(raw);if(!r)continue;const e=map.get(r.itemId);if(!e)continue;e.events.push(r);if(!e.lastReview||r.at>e.lastReview.at||r.at===e.lastReview.at&&r.id.localeCompare(e.lastReview.id)>0)e.lastReview=r;evidence(e,r.method==='objective'?'objective':'recall',{at:r.at,due:r.due,grade:r.grade,result:r.result,score:r.method==='objective'?(r.result==='correct'?100:0):null,source:'Synapse tekrarı',origin:'synapse'})}
   const list=[];

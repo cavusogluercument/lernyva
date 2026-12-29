@@ -1,4 +1,4 @@
-# BILVION Focus — Product Gap Analysis & Roadmap 33+
+# Lernyva — Product Gap Analysis & Roadmap 33+
 
 Bu belge 32.0.0-rc.1 deposunun mevcut kodu ve RELEASE_STATUS/LOCAL_QA kayıtları üzerinden hazırlanmıştır. “Mevcut” ifadesi kaynak kodunda veya testlerde karşılığı bulunan özelliği; “doğrulanmadı” ifadesi gerçek hizmet/cihaz üzerinde kanıtlanmamış özelliği belirtir.
 

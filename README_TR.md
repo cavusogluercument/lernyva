@@ -18,12 +18,12 @@ Bu sürüm mevcut Lernyva uygulamasının yayınlanabilir, bağımsız hesaplı 
 ## Kurulum (Windows 11 / PowerShell)
 1. https://dash.cloudflare.com/sign-up adresinde kendi Cloudflare hesabını aç. Workers Free ve Zero Trust Free seç. Ücretli plan açma; kota ve kullanım koşullarını panelden doğrula.
 2. Node.js güncel LTS yüklü olsun. ZIP'i aç; PowerShell'i bu klasörde çalıştır.
-3. Önce `Copy-Item wrangler.example.jsonc wrangler.jsonc` komutuyla yerel yapılandırma oluştur veya dosyayı elle kopyala. Gerçek `wrangler.jsonc` git tarafından yok sayılır. Cloudflare Dashboard → Workers & Pages → D1 bölümünden `bilvion-focus-db` adlı **YENİ** boş veri tabanı oluştur. Kimliğini kopyala, `wrangler.jsonc` içindeki `database_id` yer tutucusunu değiştir. Mevcut başka veri tabanına bağlama.
+3. Önce `Copy-Item wrangler.example.jsonc wrangler.jsonc` komutuyla yerel yapılandırma oluştur veya dosyayı elle kopyala. Gerçek `wrangler.jsonc` git tarafından yok sayılır. Cloudflare Dashboard → Workers & Pages → D1 bölümünden `lernyva-db` adlı **YENİ** boş veri tabanı oluştur. Kimliğini kopyala, `wrangler.jsonc` içindeki `database_id` yer tutucusunu değiştir. Mevcut başka veri tabanına bağlama.
 4. Komutları sırayla çalıştır:
    ```powershell
    npm test
    npx wrangler login
-   npx wrangler d1 migrations apply bilvion-focus-db --remote
+   npx wrangler d1 migrations apply lernyva-db --remote
    npx wrangler deploy
    ```
    Kimlik sağlayıcısı ayarlanana kadar API kapalıdır. İlk deploy ile Worker adresi tanımlanır. Bu adrese kişisel veri yükleme.

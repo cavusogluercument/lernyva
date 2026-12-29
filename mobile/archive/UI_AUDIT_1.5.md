@@ -1,4 +1,4 @@
-# BILVION Focus 1.5.0 — Gerçek Android emülatör denetimi ve düzeltmeler
+# Lernyva 1.5.0 — Gerçek Android emülatör denetimi ve düzeltmeler
 
 **16 Aralık 2026 · Android paket sürümü 1.5.0, versionCode 6**
 

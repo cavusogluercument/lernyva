@@ -104,5 +104,5 @@
     else recommendation={kind:'empty'};
     return {...recommendation,pending:pending.length,planned:plan.count-plan.done,due};
   }
-  globalThis.BilvionDashboardCore=Object.freeze({shortcuts,prefs,selectShortcut,dateKey,dateFromKey,summarize,todayPlan,nextAction});
+  globalThis.LernyvaDashboardCore=Object.freeze({shortcuts,prefs,selectShortcut,dateKey,dateFromKey,summarize,todayPlan,nextAction});
 })();

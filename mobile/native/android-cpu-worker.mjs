@@ -88,7 +88,7 @@ async function chat(rid,data){
   try{conversation=JSON.parse(messages[1].content)}catch{}
   if(typeof conversation?.question==='string'){
    const tr=messages[0].content.includes('Respond in Turkish');
-   messages[0].content=tr?'Sen BILVION çalışma asistanısın. Türkçe, kısa ve doğru cevap ver. Bilmiyorsan söyle. Kaynak uydurma. Tıbbi, hukuki veya finansal kişisel tavsiye ve tehlikeli talimat verme.':'You are BILVION, a study tutor. Answer briefly and accurately in English. Admit uncertainty. Do not invent sources or supply personal medical, legal, financial or dangerous advice.';
+   messages[0].content=tr?'Sen Lernyva çalışma asistanısın. Türkçe, kısa ve doğru cevap ver. Bilmiyorsan söyle. Kaynak uydurma. Tıbbi, hukuki veya finansal kişisel tavsiye ve tehlikeli talimat verme.':'You are Lernyva, a study tutor. Answer briefly and accurately in English. Admit uncertainty. Do not invent sources or supply personal medical, legal, financial or dangerous advice.';
    const previous=Array.isArray(conversation.previous)?conversation.previous.slice(-1):[];
    messages[1].content=(previous.length?(tr?'Önceki konuşma: ':'Previous conversation: ')+String(previous[0].question||'').slice(0,450)+' / '+String(previous[0].answer||'').slice(0,450)+'\n':'')+conversation.question;
   }else messages[0].content+=' Answer normally in plain text. Do not output JSON. Keep it concise.';

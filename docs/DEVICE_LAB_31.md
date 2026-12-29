@@ -1,4 +1,4 @@
-# BILVION 31.0 — physical-device validation protocol
+# Lernyva 31.0 — physical-device validation protocol
 
 ## Status and scope
 This is a browser/PWA diagnostic page, not an Android APK or iOS binary test. The development executor has no NVIDIA GPU device, ADB, Xcode or physical device access. Real Chrome preview on the cloud machine passed secure-context/layout, localStorage/IndexedDB and same-version shell cache checks. WebGPU was exposed but **no usable adapter** returned; real GPU/model inference there could not be measured. The offline test correctly remained a manual/pending result while network was online. No microphone/camera permission was granted in that cloud preview.

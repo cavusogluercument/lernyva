@@ -46,7 +46,7 @@ public class FocusWidgetProvider extends AppWidgetProvider {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             PendingIntent launch = PendingIntent.getActivity(context, id, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-            RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.bilvion_focus_widget);
+            RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.lernyva_focus_widget);
             views.setOnClickPendingIntent(R.id.widget_root, launch);
             views.setViewVisibility(R.id.widget_metrics, current ? View.VISIBLE : View.GONE);
             views.setViewVisibility(R.id.widget_message, current ? View.GONE : View.VISIBLE);

@@ -3,7 +3,7 @@
   const limit = n => Math.max(0,Math.min(1000000,Math.round(Number.isFinite(n)?n:0)));
   function widgetSnapshot(enabled, sessions, goal, now=new Date()) {
     if(!enabled)return {enabled:false};
-    const core=globalThis.BilvionDashboardCore;
+    const core=globalThis.LernyvaDashboardCore;
     const summary=core.summarize(sessions,goal,7,now);
     return {enabled:true,day:core.dateKey(now),minutes:limit(summary.todayMinutes),
       goal:Math.max(1,Math.min(1440,Math.round(summary.goal))),sessions:limit(summary.days.at(-1).count)};
@@ -37,5 +37,5 @@
     if(delta<0)return [...steps].reverse().find(v=>v<Number(current))??steps[0];
     return steps.find(v=>v>Number(current))??steps.at(-1);
   }
-  globalThis.BilvionToolsCore=Object.freeze({widgetSnapshot,publisher,zoomStep});
+  globalThis.LernyvaToolsCore=Object.freeze({widgetSnapshot,publisher,zoomStep});
 })();

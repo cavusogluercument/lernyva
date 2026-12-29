@@ -27,7 +27,7 @@ public class AssistantVoicePlugin extends Plugin {
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en".equals(call.getString("language")) ? "en-US" : "tr-TR");
-        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "BILVION Assistant");
+        intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Lernyva Assistant");
         intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
         intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
         getActivity().runOnUiThread(() -> {
@@ -81,7 +81,7 @@ public class AssistantVoicePlugin extends Plugin {
             int end=Math.min(start+limit,text.length());
             if(end<text.length()) { int split=text.lastIndexOf(' ',end); if(split>start+100)end=split+1; }
             if(end<text.length() && Character.isHighSurrogate(text.charAt(end-1)))end--;
-            if(tts.speak(text.substring(start,end),start==0?TextToSpeech.QUEUE_FLUSH:TextToSpeech.QUEUE_ADD,null,"bilvion-assistant-"+start)==TextToSpeech.ERROR) {
+            if(tts.speak(text.substring(start,end),start==0?TextToSpeech.QUEUE_FLUSH:TextToSpeech.QUEUE_ADD,null,"lernyva-assistant-"+start)==TextToSpeech.ERROR) {
                 tts.stop(); call.reject("Could not speak"); return;
             }
             start=end;

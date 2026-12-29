@@ -58,5 +58,5 @@ function searchDocument(doc,query,limit=8){
  out.sort((a,b)=>b.score-a.score||a.start-b.start);let keep=[];for(let h of out){if(keep.some(x=>Math.max(x.start,h.start)<Math.min(x.end,h.end)))continue;keep.push(h);if(keep.length>=limit)break}return keep;
 }
 function rankHits(rows,limit=24){const sorted=[...rows].sort((a,b)=>b.score-a.score||String(a.title).localeCompare(String(b.title),'tr')||(a.page||0)-(b.page||0)||a.start-b.start);let out=[],counts=new Map();for(let r of sorted){let id=r.sourceId||r.docId,c=counts.get(id)||0;if(c>=4)continue;out.push(r);counts.set(id,c+1);if(out.length>=limit)break}return out}
-root.BILVIONApex=Object.freeze({PROBABILITIES,validConfidence,norm,key,confidence,observations,latest,calibration,risks,cleanQuestion,diagnostic,retention,queryTerms,spans,searchDocument,rankHits});
+root.LERNYVAApex=Object.freeze({PROBABILITIES,validConfidence,norm,key,confidence,observations,latest,calibration,risks,cleanQuestion,diagnostic,retention,queryTerms,spans,searchDocument,rankHits});
 })(globalThis);

@@ -1,4 +1,4 @@
-# BILVION Focus 10.0 — Personal Learning Studio
+# Lernyva 10.0 — Personal Learning Studio
 
 Durum: ürün vizyonu ve geliştirme yol haritası; 10.0 henüz uygulanmadı. Bu belge bir özellik garantisi veya Play Store ödül tahmini değildir. Android öncelikli Capacitor mimarisi korunur; iOS ve çapraz cihaz özellikleri doğrulanmış aşamalarda eklenir.
 
@@ -8,7 +8,7 @@ Kullanıcının 3.0 emülatör arşivi: 190/190 PNG, arşiv CRC başarılı, And
 
 ## Vizyon: kaynaktan kalıcı öğrenmeye
 
-BILVION tek bir öğrenme döngüsü yürütür: Kaynağı ekle → hedefi tanımla → planı onayla → odaklan → hatırla → ölç → sıradaki çalışmayı öner. Öğrenci, profesyonel ve kişisel öğrenen kişi aynı temel deneyimi kullanır. Kullanıcı hedefini seçer; AI değişiklikleri açık onay olmadan veri ya da takvime işlemez.
+Lernyva tek bir öğrenme döngüsü yürütür: Kaynağı ekle → hedefi tanımla → planı onayla → odaklan → hatırla → ölç → sıradaki çalışmayı öner. Öğrenci, profesyonel ve kişisel öğrenen kişi aynı temel deneyimi kullanır. Kullanıcı hedefini seçer; AI değişiklikleri açık onay olmadan veri ya da takvime işlemez.
 
 ### 10.0 bilgi mimarisi
 
@@ -39,7 +39,7 @@ Sol menü: Ayarlar, veri/yedekleme ve gerektiğinde ek araçlar. Deneme ve sözl
 
 ## Tasarım ve ürün güvenliği
 
-Özgün BILVION renk sistemi, erişilebilir tipografi, anlaşılır ikonlar, dokunma hedefleri, karanlık/açık/sistem tema; küçük ekran, yatay kullanım ve tablet. Her ekran tek ana eyleme odaklanır. Gereksiz rozet, yapay ilerleme, reklam, zorunlu üyelik, yorum karşılığında ödül ve bağımlılık odaklı tasarım kullanılmaz. Kritik kayıtlar yerel depolama ve sürümlenmiş yedek; modele, buluta veya bildirimlere geçiş açık onayla. Sürekli AI güvenlik denetimi ve çalışan uygulama içi bildirim/inceleme süreci yayın kapısıdır.
+Özgün Lernyva renk sistemi, erişilebilir tipografi, anlaşılır ikonlar, dokunma hedefleri, karanlık/açık/sistem tema; küçük ekran, yatay kullanım ve tablet. Her ekran tek ana eyleme odaklanır. Gereksiz rozet, yapay ilerleme, reklam, zorunlu üyelik, yorum karşılığında ödül ve bağımlılık odaklı tasarım kullanılmaz. Kritik kayıtlar yerel depolama ve sürümlenmiş yedek; modele, buluta veya bildirimlere geçiş açık onayla. Sürekli AI güvenlik denetimi ve çalışan uygulama içi bildirim/inceleme süreci yayın kapısıdır.
 
 ## Yayın kalite hedefleri (ölçülüp doğrulanacak hedefler, mevcut sonuçlar değil)
 

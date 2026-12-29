@@ -1,5 +1,5 @@
 'use strict';
-let v18;try{v18=BILVIONAtlas.sanitize(JSON.parse(localStorage.getItem('bilvion-atlas-v18')||'{}'))}catch{v18=BILVIONAtlas.sanitize({})}
+let v18;try{v18=LERNYVAAtlas.sanitize(JSON.parse(localStorage.getItem('bilvion-atlas-v18')||'{}'))}catch{v18=LERNYVAAtlas.sanitize({})}
 let atlasSources18=[],reading18=null,loading18=false,openEpoch18=0,drawEpoch18=0,findEpoch18=0,searching18=false,saveTimer18=null,dirty18=false;
 const atlasPageCache18=new Map(),atlasKey18=(r,kind)=>kind==='text'&&(/\.pdf$/i.test(r.filename||r.file?.name||'')||r.file?.type==='application/pdf')?r.id+'::text':r.id;
 const atlasEntry18=id=>v18.entries.find(e=>e.id===id);
@@ -10,7 +10,7 @@ const canRead18=r=>!!r&&(isPdf18(r)||!!String(r.text||'').trim());
 function findResource18(key){return atlasSources18.find(r=>r.id===key||r.id+'::text'===key)}
 function saveAtlas18(next){try{const json=JSON.stringify(next);if(json.length>850000)throw Error('Atlas depolama sınırı aşıldı. Yedek al.');localStorage.setItem('bilvion-atlas-v18',json);v18=next;return true}catch(e){toast('Atlas kaydedilemedi. Notunu kopyalayıp yedekle.');return false}}
 function changeAtlas18(key,change,{last=false}={}){
- const next=JSON.parse(JSON.stringify(v18));let e=next.entries.find(x=>x.id===key);if(!e){if(next.entries.length>=500){toast('Atlas kaynak kayıt sınırına ulaşıldı.');return false}e=BILVIONAtlas.fresh(key);const otherKey=key.endsWith('::text')?key.slice(0,-6):key+'::text';e.favorite=!!next.entries.find(x=>x.id===otherKey)?.favorite;next.entries.push(e)}
+ const next=JSON.parse(JSON.stringify(v18));let e=next.entries.find(x=>x.id===key);if(!e){if(next.entries.length>=500){toast('Atlas kaynak kayıt sınırına ulaşıldı.');return false}e=LERNYVAAtlas.fresh(key);const otherKey=key.endsWith('::text')?key.slice(0,-6):key+'::text';e.favorite=!!next.entries.find(x=>x.id===otherKey)?.favorite;next.entries.push(e)}
  change(e,next);e.updated=Date.now();if(last)next.last=key;
  let count=0,chars=0;for(let r of next.entries)for(let n of r.notes){count++;chars+=n.body.length}
  if(count>1000||chars>300000){toast('Atlas not sınırı dolu. Yedek al.');return false}return saveAtlas18(next);
@@ -37,7 +37,7 @@ function renderReaderState18(){
  $('atlasFind18').disabled=!active||searching18;$('atlasCancel18').disabled=!searching18;$('atlasZoom18').disabled=!active||r.kind!=='pdf';
  for(let id of ['atlasBookmark18','atlasNote18','atlasSaveNote18','atlasNotebook18','atlasBooklet18'])$(id).disabled=!ready;
  if(ready)$('atlasBooklet18').disabled=!r.text?.trim();
- $('atlasProgressLabel18').textContent=r?(e?.visited.length||0)+' / '+r.total:'—';const pct=e?BILVIONAtlas.progress(e):0;$('atlasProgressFill18').style.width=pct+'%';$('atlasProgress18').setAttribute('aria-valuenow',pct);
+ $('atlasProgressLabel18').textContent=r?(e?.visited.length||0)+' / '+r.total:'—';const pct=e?LERNYVAAtlas.progress(e):0;$('atlasProgressFill18').style.width=pct+'%';$('atlasProgress18').setAttribute('aria-valuenow',pct);
  $('atlasFavorite18').textContent=e?.favorite?'★ Favoride':'☆ Favori';$('atlasFavorite18').setAttribute('aria-pressed',String(!!e?.favorite));$('atlasDone18').textContent=e?.completed?'✓ Tamamlandı':'Tamamlandı olarak işaretle';$('atlasDone18').setAttribute('aria-pressed',String(!!e?.completed));const bookmarked=!!e?.bookmarks.includes(r?.page);$('atlasBookmark18').textContent=bookmarked?'★ Yer imi':'☆ Yer imi';$('atlasBookmark18').setAttribute('aria-pressed',String(bookmarked));
  function chips(target,nums,empty){$(target).replaceChildren(...(nums.length?nums.map(n=>{let b=el('button','atlas-chip18'+(n===r?.page?' active':''),labelPage18(n));b.disabled=!active||n>r.total;b.onclick=()=>goPage18(n);return b}):[el('div','empty',empty)]))}
  chips('atlasBookmarks18',e?.bookmarks||[],'Henüz yer imi yok.');chips('atlasNotesList18',e?.notes.map(n=>n.page).sort((a,b)=>a-b)||[],'Henüz not yok.');
@@ -63,8 +63,8 @@ async function openReader18(resource,forceText=false,reopen=false){
    try{const lib=await import('/pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='/pdf-worker-compat.mjs';const buffer=await resource.file.arrayBuffer();if(epoch!==openEpoch18)return;doc=await lib.getDocument({data:buffer,isEvalSupported:false}).promise;kind='pdf'}catch(err){if(!String(resource.text||'').trim())throw err;warning='PDF görüntüsü açılamadı; kayıtlı çıkarılmış metin ayrı bölümler halinde gösteriliyor.'}
   }else if(/\.pdf$/i.test(resource.filename||''))warning='Özgün PDF bu cihazda yok veya metin modu seçildi. Kayıtlı metin kullanılıyor.';
   if(epoch!==openEpoch18){if(doc)await doc.destroy();return}
-  if(kind==='text')chunks=BILVIONAtlas.pages(resource.text);
-  const total=kind==='pdf'?doc.numPages:chunks.length;if(!BILVIONAtlas.pnum(total))throw Error('Desteklenen sayfa sayısı 1–10.000.');
+  if(kind==='text')chunks=LERNYVAAtlas.pages(resource.text);
+  const total=kind==='pdf'?doc.numPages:chunks.length;if(!LERNYVAAtlas.pnum(total))throw Error('Desteklenen sayfa sayısı 1–10.000.');
   const key=atlasKey18(resource,kind),e=atlasEntry18(key),page=Math.min(total,Math.max(1,e?.page||1));
   reading18={resource,doc,kind,chunks,total,key,page,rendered:false,text:'',warning};loading18=false;
   $('atlasFrom18').max=String(total);$('atlasTo18').max=String(total);$('atlasFrom18').value='1';$('atlasTo18').value=String(Math.min(200,total));$('atlasZoom18').value='100';$('atlasQuery18').value='';await refreshAtlasSources18();if(epoch!==openEpoch18)return;await goPage18(page);
@@ -103,10 +103,10 @@ $('atlasFocus18').onclick=()=>{const r=reading18;if(!r)return;if(running||remain
 $('atlasSearchForm18').onsubmit=async e=>{
  e.preventDefault();const r=reading18,q=$('atlasQuery18').value.trim(),a=Number($('atlasFrom18').value),b=Number($('atlasTo18').value);if(!r||!q||!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<a||b>r.total||b-a>=200)return toast('Geçerli, en fazla 200 sayfalık aralık ve kelime seç.');
  const token=++findEpoch18;searching18=true;renderReaderState18();$('atlasResults18').replaceChildren();let matches=0,failures=0;
- try{for(let n=a;n<=b;n++){if(token!==findEpoch18||r!==reading18)return;$('atlasSearchState18').textContent='Aranıyor: '+n+' / '+b;let txt='';try{txt=await sourceText18(r,n)}catch{failures++}if(token!==findEpoch18||r!==reading18)return;const hit=BILVIONAtlas.snippet(txt,q);if(hit){matches++;if(matches<=40){let item=el('button','atlas-result18');item.append(el('b','',labelPage18(n)),el('small','',hit));item.onclick=()=>goPage18(n);$('atlasResults18').append(item)}}}if(token===findEpoch18)$('atlasSearchState18').textContent=matches+' eşleşen bölüm'+(matches>40?' · İlk 40 gösteriliyor':'')+(failures?' · '+failures+' okunamayan bölüm':'')+(matches?'':' · Taranmış PDF metin içermeyebilir.') }
+ try{for(let n=a;n<=b;n++){if(token!==findEpoch18||r!==reading18)return;$('atlasSearchState18').textContent='Aranıyor: '+n+' / '+b;let txt='';try{txt=await sourceText18(r,n)}catch{failures++}if(token!==findEpoch18||r!==reading18)return;const hit=LERNYVAAtlas.snippet(txt,q);if(hit){matches++;if(matches<=40){let item=el('button','atlas-result18');item.append(el('b','',labelPage18(n)),el('small','',hit));item.onclick=()=>goPage18(n);$('atlasResults18').append(item)}}}if(token===findEpoch18)$('atlasSearchState18').textContent=matches+' eşleşen bölüm'+(matches>40?' · İlk 40 gösteriliyor':'')+(failures?' · '+failures+' okunamayan bölüm':'')+(matches?'':' · Taranmış PDF metin içermeyebilir.') }
  finally{if(token===findEpoch18){searching18=false;renderReaderState18()}}
 };
 $('atlasCancel18').onclick=()=>{cancelFind18();$('atlasSearchState18').textContent='Arama durduruldu. Bulunan sonuçlar korunuyor.'};
 const previousNavigate18=navigate;navigate=function(view){if(view!=='atlas'&&!flushNote18())return;previousNavigate18(view);if(view==='atlas')refreshAtlasSources18();if(view==='library')loadLibrary()};
-const oldSnapshot18=snapshot,oldValidate18=validateBackup,oldMerge18=mergeBackup;snapshot=function(){const p=oldSnapshot18();p.atlas=v18;return p};validateBackup=function(p){const out=oldValidate18(p);out.atlas=BILVIONAtlas.sanitize(p.atlas);return out};mergeBackup=function(p){oldMerge18(p);const merged=BILVIONAtlas.merge(v18,p.atlas);if(saveAtlas18(merged.state)){renderReaderState18();refreshAtlasSources18()}};
+const oldSnapshot18=snapshot,oldValidate18=validateBackup,oldMerge18=mergeBackup;snapshot=function(){const p=oldSnapshot18();p.atlas=v18;return p};validateBackup=function(p){const out=oldValidate18(p);out.atlas=LERNYVAAtlas.sanitize(p.atlas);return out};mergeBackup=function(p){oldMerge18(p);const merged=LERNYVAAtlas.merge(v18,p.atlas);if(saveAtlas18(merged.state)){renderReaderState18();refreshAtlasSources18()}};
 renderReaderState18();refreshAtlasSources18();if(new URLSearchParams(location.search).get('view')==='atlas')navigate('atlas');

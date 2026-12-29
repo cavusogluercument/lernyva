@@ -23,7 +23,7 @@ let browser;
 const errors = [];
 try {
   browser = await chromium.launch({
-    executablePath:process.env.BILVION_CHROMIUM_PATH || undefined,
+    executablePath:(process.env.LERNYVA_CHROMIUM_PATH||process.env.BILVION_CHROMIUM_PATH) || undefined,
     args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']
   });
   const context = await browser.newContext({viewport:{width:412,height:915},isMobile:true,hasTouch:true,deviceScaleFactor:1});
@@ -77,7 +77,7 @@ try {
   assert.equal(await active(),'home');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),412);
   assert.equal(await page.evaluate(()=>navigator.serviceWorker.controller),null);
-  assert.deepEqual(await page.evaluate(()=>BilvionAndroid.checkAssets()),[]);
+  assert.deepEqual(await page.evaluate(()=>LernyvaAndroid.checkAssets()),[]);
 
   // Empty review has two direct, functional first actions.
   await page.evaluate(()=>navigate('synapse'));
@@ -122,7 +122,7 @@ try {
 
   // A real newly created flashcard activates the normal review workspace.
   await page.evaluate(()=>navigate('cards'));
-  await page.locator('#cardTopic').fill('BILVION QA');
+  await page.locator('#cardTopic').fill('Lernyva QA');
   await page.locator('#cardQuestion').fill('Örnek tekrar sorusu');
   await page.locator('#cardAnswer').fill('Örnek cevap');
   await page.locator('#cardForm button[type=submit]').click();
@@ -146,7 +146,7 @@ try {
   assert.equal(await page.evaluate(()=>document.activeElement.id),'libTitle');
   // Removed screens cannot be activated even by direct calls; old controls
   // remain inert for data migration and shared code.
-  const retired=await page.evaluate(()=>BilvionAndroidRoutes.retired);
+  const retired=await page.evaluate(()=>LernyvaAndroidRoutes.retired);
   assert.equal(retired.length,34);
   for(const id of retired){
     await page.evaluate(id=>navigate(id),id);
@@ -194,14 +194,14 @@ try {
   await page.locator('#androidAiResult').getByText('Yerel çalışma sonucu').waitFor();
   await page.locator('#androidAiResult').getByRole('button',{name:'Kartı kaydet'}).first().click();
   await page.locator('#androidAiSaveNote').click();
-  assert.equal(await page.evaluate(()=>v6.notes.filter(n=>n.subject==='BILVION AI'&&n.body.includes('Fotosentez ışık enerjisini')).length),1);
+  assert.equal(await page.evaluate(()=>v6.notes.filter(n=>n.subject==='Lernyva AI'&&n.body.includes('Fotosentez ışık enerjisini')).length),1);
   await page.locator('#androidAiSaveNote').click();
   assert.equal(await active(),'notebook');
   assert.match(await page.locator('#notebookBody').inputValue(),/Fotosentez ışık/);
   await page.evaluate(()=>navigate('coach'));
   await page.locator('#androidAiGenerate').click();
   await page.locator('#androidAiSaveNote').click();
-  assert.equal(await page.evaluate(()=>v6.notes.filter(n=>n.subject==='BILVION AI'&&n.body.includes('Fotosentez ışık enerjisini')).length),1,'duplicate summary must not create a second note');
+  assert.equal(await page.evaluate(()=>v6.notes.filter(n=>n.subject==='Lernyva AI'&&n.body.includes('Fotosentez ışık enerjisini')).length),1,'duplicate summary must not create a second note');
 
   assert.equal(await page.evaluate(()=>data.cards.some(c=>c.topic==='AI'&&c.question.includes('____'))),true);
   await page.locator('[data-ai-mode="question"]').click();
@@ -315,11 +315,11 @@ try {
   await page.locator('#androidMenuFlat [data-android-launch="profile"]').click();
   assert.equal(await active(),'profile');
   await page.locator('#androidProfileDetails summary').click();
-  await page.locator('#personalName').fill('BILVION QA');
+  await page.locator('#personalName').fill('Lernyva QA');
   await page.locator('#profileLanguage').selectOption('en');
   await page.locator('#personalProfileForm button').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
-  assert.equal(await page.locator('#profileDisplayName').innerText(),'BILVION QA');
+  assert.equal(await page.locator('#profileDisplayName').innerText(),'Lernyva QA');
   await page.locator('#profileLanguage').selectOption('tr');
   await page.locator('#personalName').fill('');
   await page.locator('#personalProfileForm button').click();
@@ -342,7 +342,7 @@ try {
   await page.evaluate(()=>document.getElementById('themeBtn').click());
   await page.waitForFunction(()=>toolsNative.bars.at(-1)==='dark');
   await page.evaluate(()=>navigate('home'));
-  assert.equal(await page.evaluate(()=>BilvionAndroidRoutes.catalog().length),24);
+  assert.equal(await page.evaluate(()=>LernyvaAndroidRoutes.catalog().length),24);
   assert.equal(await page.locator('#androidRetiredCompatibility').isVisible(),false);
   assert.ok(await page.locator('#androidRetiredCompatibility').evaluate(n=>n.inert));
   // Explicit opt-in and exact-access controls. The native bridge is mocked,
@@ -354,10 +354,10 @@ try {
   assert.equal(await page.evaluate(()=>focusNative.requests),1);
   await page.locator('#androidFocusExact').click();
   await page.waitForFunction(()=>document.querySelector('#androidFocusStatus').textContent.includes('izni açık'));
-  if(process.env.BILVION_SCREENSHOT_DIR){
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR)){
     const {mkdir}=await import('node:fs/promises');
-    await mkdir(process.env.BILVION_SCREENSHOT_DIR,{recursive:true});
-    await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'focus-notifications.png')});
+    await mkdir((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),{recursive:true});
+    await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'focus-notifications.png')});
   }
   await page.locator('#closeSettings').click();
   await page.locator('#reset').click();
@@ -413,7 +413,7 @@ try {
   // Personalisation, real analysis, and plan bridge.
   await page.locator('#androidCustomizeShortcuts').click();
   assert.equal(await active(),'dashboardSettings');
-  if(process.env.BILVION_SCREENSHOT_DIR)await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'android-shortcuts.png')});
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR))await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'android-shortcuts.png')});
   await page.locator('#androidShortcut0').selectOption('planner');
   await page.locator('#androidShortcut1').selectOption('planner');
   assert.equal(await page.locator('#androidShortcut0').inputValue(),'atlas');
@@ -442,9 +442,9 @@ try {
   await page.locator('#androidRange30').click();
   assert.equal(await page.locator('#androidRange30').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#androidInsightChart .android-chart-bar').count(),30);
-  if(process.env.BILVION_SCREENSHOT_DIR){
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR)){
     await page.locator('#androidInsights').scrollIntoViewIfNeeded();
-    await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'android-insights-dark.png')});
+    await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'android-insights-dark.png')});
   }
   await page.reload({waitUntil:'load'});
   assert.equal(await page.locator('#androidRange30').getAttribute('aria-pressed'),'true');
@@ -483,14 +483,14 @@ try {
   await page.locator('#androidWidgetToggle').click();
   await page.waitForFunction(()=>toolsNative.snapshot?.enabled===false);
   assert.deepEqual(await page.evaluate(()=>toolsNative.snapshot),{enabled:false});
-  if(process.env.BILVION_SCREENSHOT_DIR){
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR)){
     await page.locator('#androidNativeTools').scrollIntoViewIfNeeded();
-    await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'android-tools.png')});
+    await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'android-tools.png')});
   }
   await page.locator('#androidShortcutDone').click();
 
   // Generate a tiny actual PDF and load the original, packaged PDF.js/Atlas reader.
-  const stream='BT /F1 20 Tf 45 170 Td (BILVION Focus reader test) Tj ET';
+  const stream='BT /F1 20 Tf 45 170 Td (Lernyva reader test) Tj ET';
   const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
     '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 250] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
@@ -504,7 +504,7 @@ try {
   await page.locator('#libTitle').fill('Reader test PDF');
   await page.locator('#libTopic').fill('Test');
   await page.locator('#libFile').setInputFiles({name:'reading-test.pdf',mimeType:'application/pdf',buffer:Buffer.from(pdf)});
-  await page.locator('#libText').fill('BILVION Focus reader test');
+  await page.locator('#libText').fill('Lernyva reader test');
   await page.locator('#libSave').click();
   await page.waitForFunction(()=>document.querySelector('#library [data-workspace-switch]').dataset.activeTab==='2');
   assert.equal(await page.locator('#libReader18').isVisible(),true);
@@ -526,7 +526,7 @@ try {
   await page.locator('#atlasZoomFit').click();
   assert.equal(await page.locator('#atlasZoom18').inputValue(),'100');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),412);
-  if(process.env.BILVION_SCREENSHOT_DIR)await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'android-pdf-reader.png')});
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR))await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'android-pdf-reader.png')});
   await page.evaluate(()=>androidCallbacks.backButton());
   assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('android-reader-mode')),false);
   assert.equal(await active(),'atlas');
@@ -607,13 +607,13 @@ try {
   // Study roadmap is a real goal, not a decorative dashboard.
   await page.locator('#androidStudyRoadmap button').first().click();
   await page.locator('#androidStudyGoalEditor input').nth(0).fill('Biyoloji sınavı');
-  const examDate=await page.evaluate(()=>BilvionStudyCore.addDays(day(),30));
+  const examDate=await page.evaluate(()=>LernyvaStudyCore.addDays(day(),30));
   await page.locator('#androidStudyGoalEditor input[type=date]').fill(examDate);
   await page.locator('#androidStudyBudget').fill('90');
   await page.locator('#androidStudyGoalEditor textarea').fill('Fotosentez\nHücre\nGenetik');
   await page.locator('#androidStudyGoalEditor .study-editor-fields .primary').click();
   await page.locator('#androidStudyGoalEditor summary').click();
-  if(process.env.BILVION_SCREENSHOT_DIR){const {mkdir}=await import('node:fs/promises');await mkdir(process.env.BILVION_SCREENSHOT_DIR,{recursive:true});await page.locator('.study-today-list').scrollIntoViewIfNeeded();await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'exam-roadmap.png')});}
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR)){const {mkdir}=await import('node:fs/promises');await mkdir((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),{recursive:true});await page.locator('.study-today-list').scrollIntoViewIfNeeded();await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'exam-roadmap.png')});}
   await page.locator('#androidStudyTopicList .study-topic-item').first().getByRole('button',{name:'Zor',exact:true}).click();
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('bilvion-study-roadmap-v1')).topics[0].score),'weak');
   // Use five real bank questions to produce scored, deduplicated topic evidence.
@@ -626,7 +626,7 @@ try {
   await page.evaluate(()=>navigate('planner'));
   await page.waitForFunction(()=>document.getElementById('androidStudyTopicList').textContent.includes('4/5'));
   assert.match(await page.locator('#androidStudyTopicList').innerText(),/80%/);
-  if(process.env.BILVION_SCREENSHOT_DIR){await page.locator('#androidStudyTopicList .study-topic-item').first().scrollIntoViewIfNeeded();await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'exam-evidence.png')});}
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR)){await page.locator('#androidStudyTopicList .study-topic-item').first().scrollIntoViewIfNeeded();await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'exam-evidence.png')});}
 
   // A real full exam flow using the existing bank and paper engines.
   await page.evaluate(()=>navigate('home'));
@@ -654,11 +654,11 @@ try {
   await page.locator('#hallCount10').fill('5');
   await page.locator('#hallMinutes10').fill('15');
   assert.equal(await page.locator('#androidExamStart').isEnabled(),true);
-  if(process.env.BILVION_SCREENSHOT_DIR){await page.evaluate(()=>scrollTo(0,0));await page.waitForFunction(()=>!document.getElementById('toast').classList.contains('show'));await page.waitForTimeout(350);await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'exam-lobby.png')});}
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR)){await page.evaluate(()=>scrollTo(0,0));await page.waitForFunction(()=>!document.getElementById('toast').classList.contains('show'));await page.waitForTimeout(350);await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'exam-lobby.png')});}
   await page.locator('#androidExamStart').click();
   assert.equal(await page.locator('#preflight11').isVisible(),true);
   assert.equal(await page.locator('#preflightNow11').isEnabled(),false);
-  if(process.env.BILVION_SCREENSHOT_DIR)await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'exam-checkin.png')});
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR))await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'exam-checkin.png')});
   await page.locator('#preflightReady11').check();
   await page.locator('#preflightNow11').click();
   assert.equal(await page.locator('#examExperience10').isVisible(),true);
@@ -668,9 +668,9 @@ try {
   await page.locator('#hallNext10').click();
   await page.locator('#hallFlag10').click();
   assert.match(await page.locator('#androidExamPace').innerText(),/4 boş/);
-  if(process.env.BILVION_SCREENSHOT_DIR){await page.locator('#examExperience10').evaluate(e=>e.scrollTop=0);await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'exam-room.png')});}
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR)){await page.locator('#examExperience10').evaluate(e=>e.scrollTop=0);await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'exam-room.png')});}
   await page.locator('[data-hall-layout21="optical"]').click();
-  if(process.env.BILVION_SCREENSHOT_DIR)await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'exam-optical.png')});
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR))await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'exam-optical.png')});
   await page.locator('#hallOptical10 .optical-row10').nth(1).locator('.optical-bubble10').first().click();
   assert.equal(await page.evaluate(()=>Object.keys(v4.active.answers).length),2);
   // Exit and resume preserve the identical deadline and answers.
@@ -692,7 +692,7 @@ try {
   assert.equal(await page.evaluate(()=>v4.active),null);
   assert.equal(await active(),'immersiveExam');
   assert.match(await page.locator('#androidExamReport').innerText(),/2\/5/);
-  if(process.env.BILVION_SCREENSHOT_DIR){await page.locator('#androidExamReport').scrollIntoViewIfNeeded();await page.waitForFunction(()=>!document.getElementById('toast').classList.contains('show'));await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'exam-result.png')});}
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR)){await page.locator('#androidExamReport').scrollIntoViewIfNeeded();await page.waitForFunction(()=>!document.getElementById('toast').classList.contains('show'));await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'exam-result.png')});}
   // Paper practice is unscored until the user's real answer key is supplied.
   await page.locator('[data-exam-source="paper"]').click();
   await page.locator('#hallCount10').fill('3');await page.locator('#hallMinutes10').fill('3');
@@ -724,22 +724,22 @@ try {
   await page.locator('#orbitDeep17').click();
   assert.equal(await page.locator('#focusOverlay').getAttribute('data-study-scene'),'night');
   assert.equal(await page.locator('#androidStudyOverlayAtmosphere').isVisible(),true);
-  if(process.env.BILVION_SCREENSHOT_DIR){const {mkdir}=await import('node:fs/promises');await mkdir(process.env.BILVION_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'library-night-focus.png')});}
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR)){const {mkdir}=await import('node:fs/promises');await mkdir((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),{recursive:true});await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'library-night-focus.png')});}
   await page.locator('#focusClose').click();
   assert.equal(apiRequests,0,'Cloud calls must not transmit in the local-only Android build');
   assert.deepEqual(errors,[],'Browser JavaScript errors');
-  if(process.env.BILVION_SCREENSHOT_DIR){
+  if((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR)){
     const {mkdir}=await import('node:fs/promises');
-    await mkdir(process.env.BILVION_SCREENSHOT_DIR,{recursive:true});
+    await mkdir((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),{recursive:true});
     await page.evaluate(()=>scrollTo(0,0));
     await page.waitForTimeout(450);
-    await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'android-light.png')});
+    await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'android-light.png')});
     await page.locator('#androidInsights').scrollIntoViewIfNeeded();
-    await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'android-insights-light.png')});
+    await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'android-insights-light.png')});
     await page.evaluate(()=>scrollTo(0,0));
     await page.evaluate(()=>document.getElementById('themeBtn').click());
     await page.waitForTimeout(450);
-    await page.screenshot({path:resolve(process.env.BILVION_SCREENSHOT_DIR,'android-dark.png')});
+    await page.screenshot({path:resolve((process.env.LERNYVA_SCREENSHOT_DIR||process.env.BILVION_SCREENSHOT_DIR),'android-dark.png')});
   }
   console.log('PASS Android Chromium smoke: 24 public views, 34 retired routes blocked, first-screen focus, timer, persisted tasks, dock, quick actions, search, back transport stub, hashes, light theme, 6 viewport widths, responsive rail and accessible drawer, contextual back, native alert permission/pause/resume/cold restart simulation, customised shortcuts, true 7/30-day analytics, today plan, widget opt-in/revocation, touch bridge, real local PDF rendering and reader controls, study tabs, local notes/bookmarks, booklet source-generation-archive,  compact menu, contextual search and retired menu filtering, exam roadmap, real diagnostic and distinct-question evidence, library atmosphere, audio toggle, live exam hall, preflight, bank and paper submission, resume deadline, answer-key report and automatic expiry, no cloud calls.');
 } finally {

@@ -1,4 +1,4 @@
-# BILVION Focus 4.0.0 — Signature tasarım ve doğrulama
+# Lernyva 4.0.0 — Signature tasarım ve doğrulama
 
 ## Önceki gerçek Android girdisi
 

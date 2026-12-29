@@ -3,7 +3,7 @@
 import {spawnSync} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-const adb=process.env.BILVION_ADB||'adb';
+const adb=(process.env.LERNYVA_ADB||process.env.BILVION_ADB)||'adb';
 const out=resolve(process.argv[2]||'audit-emulator');
 const packageName='com.bilvion.focus.preview';
 function run(args,binary=false){
@@ -12,8 +12,8 @@ function run(args,binary=false){
  return binary?r.stdout:r.stdout.trim();
 }
 const list=run(['devices','-l']).split(/\r?\n/).map(l=>l.trim().split(/\s+/)).filter(a=>/^emulator-\d+$/.test(a[0])&&a[1]==='device').map(a=>a[0]);
-const selected=process.env.BILVION_EMULATOR|| (list.length===1?list[0]:null);
-if(!selected||!list.includes(selected))throw Error('Start exactly one Android Studio emulator (or set BILVION_EMULATOR to its emulator-#### serial). No physical device is selected.');
+const selected=(process.env.LERNYVA_EMULATOR||process.env.BILVION_EMULATOR)|| (list.length===1?list[0]:null);
+if(!selected||!list.includes(selected))throw Error('Start exactly one Android Studio emulator (or set LERNYVA_EMULATOR to its emulator-#### serial). No physical device is selected.');
 const device=(...args)=>run(['-s',selected,...args]);
 let port,ws,initial,id=0;const pending=new Map(),captures=[],errors=[],retries=[];
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
@@ -48,7 +48,7 @@ async function evaluate(expression){
 }
 try{
  await mkdir(out,{recursive:true});
- if(!device('shell','pm','path',packageName).includes('package:'))throw Error('Install BILVION Focus Preview APK in the emulator before starting the audit.');
+ if(!device('shell','pm','path',packageName).includes('package:'))throw Error('Install Lernyva Preview APK in the emulator before starting the audit.');
  device('shell','am','start','-n',packageName+'/com.bilvion.focus.MainActivity');
  let target;
  // Modern Android may restrict /proc/net/unix. Forward based on the process
@@ -76,8 +76,8 @@ try{
  });
  for(let n=0;n<20;n++){if(await evaluate("Boolean(document.querySelector('.android-actions') && typeof navigate==='function')"))break;await delay(500);}
  initial=await evaluate("({view:document.querySelector('.view.active')?.id,light:document.body.classList.contains('light'),drawer:document.getElementById('sidebar').classList.contains('open'),flatMenu:!!document.getElementById('androidMenuFlat'),settingsDetails:[...document.querySelectorAll('#androidProfileDetails,#androidPrivacyDetails,#androidAiDevice,#androidAiEngineDetails,#androidAiLibrary,#androidVivaAdvanced,#androidStudyGoalEditor')].map(n=>({id:n.id,open:n.open})),newMenu:document.querySelectorAll('.android-menu-group-card').length===5,views:[...document.querySelectorAll('.view')].map(e=>({id:e.id,title:e.querySelector('h1')?.textContent.trim()||e.id,tabs:[...e.querySelectorAll('[data-workspace-tab]')].map(b=>({index:b.dataset.workspaceTab,label:b.textContent.trim()})),selected:e.querySelector('[data-workspace-switch]')?.dataset.activeTab}))})");
- if(!initial.views?.length||!initial.view)throw Error('BILVION workspace not ready');
- const routeCatalog=await evaluate("typeof BilvionAndroidRoutes==='object'?({public:BilvionAndroidRoutes.public,retired:BilvionAndroidRoutes.retired,open:BilvionAndroidRoutes.catalog()}):null");
+ if(!initial.views?.length||!initial.view)throw Error('Lernyva workspace not ready');
+ const routeCatalog=await evaluate("typeof LernyvaAndroidRoutes==='object'?({public:LernyvaAndroidRoutes.public,retired:LernyvaAndroidRoutes.retired,open:LernyvaAndroidRoutes.catalog()}):null");
  if(!routeCatalog||initial.views.some(v=>!routeCatalog.open.includes(v.id))||initial.views.length!==routeCatalog.open.length)throw Error('Android route inventory mismatch: retired or unknown page is exposed.');
 
  const menuStates=initial.flatMenu?['default']:initial.newMenu?['default','learning','advanced','search']:[];

@@ -1,5 +1,5 @@
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
-const V=vm.runInNewContext(fs.readFileSync('web/viva-core.js','utf8')+'\nBILVIONViva');
+const V=vm.runInNewContext(fs.readFileSync('web/viva-core.js','utf8')+'\nLERNYVAViva');
 const q=V.canonical({question:'Define voltage?',answer:'Potential difference',topic:'Physics',kind:'oral',source:'Lecture p. 1',evidence:'Voltage is potential difference.'});
 const q2=V.canonical({question:'Define current?',answer:'Flow rate of charge',topic:'Physics',kind:'card'});
 assert.equal(V.score([4,4,4,4]),100);assert.equal(V.score([2,2,2,2]),50);assert.equal(V.score([4,2,1,4]),70);assert.equal(V.score([null,2,2,2]),null);

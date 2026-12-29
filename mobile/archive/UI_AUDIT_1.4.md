@@ -1,4 +1,4 @@
-# BILVION Focus — Android 1.4.0 arayüz denetimi
+# Lernyva — Android 1.4.0 arayüz denetimi
 
 **16 Aralık 2026 · sürüm 1.4.0 (versionCode 5)**
 
@@ -50,4 +50,4 @@ Ana ekran yüksekliği 412 px genişlikte %37,7 azaldı. Küçük hedef ölçüm
 
 ## Kendi Android Studio emülatöründe gerçek çekim
 
-Ayrı test emülatörü başlat, 1.4.0 debug APK'yi kur ve aç. Node.js 24+ ve ADB ile `mobile/scripts/Capture-BILVION.ps1` dosyasını çalıştır. Araç debug WebView gezinmesini kullanır; görüntüler `adb exec-out screencap -p` ile gerçek ekran tamponundan alınır. İki temada 58 ana görünüm hedeflenir; cihaz bilgisi ve çekim sonucu raporlanır. Windows kiti ayrıca teslim edilir. Bu araç bağlı cihaz olmadan sadece söz dizimi ve eksik cihaz hata davranışı bakımından kontrol edilmiştir. Bildirim paneli, sistem izinleri, widget ve üst katmanları ayrıca elle çek.
+Ayrı test emülatörü başlat, 1.4.0 debug APK'yi kur ve aç. Node.js 24+ ve ADB ile `mobile/scripts/Capture-Lernyva.ps1` dosyasını çalıştır. Araç debug WebView gezinmesini kullanır; görüntüler `adb exec-out screencap -p` ile gerçek ekran tamponundan alınır. İki temada 58 ana görünüm hedeflenir; cihaz bilgisi ve çekim sonucu raporlanır. Windows kiti ayrıca teslim edilir. Bu araç bağlı cihaz olmadan sadece söz dizimi ve eksik cihaz hata davranışı bakımından kontrol edilmiştir. Bildirim paneli, sistem izinleri, widget ve üst katmanları ayrıca elle çek.

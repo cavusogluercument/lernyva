@@ -1,4 +1,4 @@
-name: BILVION Focus Android
+name: Lernyva Android
 
 on:
   push:
@@ -28,7 +28,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: bilvion-android-${{ github.ref }}
+  group: lernyva-android-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -76,9 +76,9 @@ jobs:
         run: |
           npm ci
           npm test
-          mkdir -p "$RUNNER_TEMP/bilvion-widget-test"
-          javac -d "$RUNNER_TEMP/bilvion-widget-test" native/android/java/com/bilvion/focus/FocusWidgetState.java tests/FocusWidgetStateTest.java
-          java -ea -cp "$RUNNER_TEMP/bilvion-widget-test" com.bilvion.focus.FocusWidgetStateTest
+          mkdir -p "$RUNNER_TEMP/lernyva-widget-test"
+          javac -d "$RUNNER_TEMP/lernyva-widget-test" native/android/java/com/bilvion/focus/FocusWidgetState.java tests/FocusWidgetStateTest.java
+          java -ea -cp "$RUNNER_TEMP/lernyva-widget-test" com.bilvion.focus.FocusWidgetStateTest
 
       - name: Mobile browser regression
         working-directory: mobile
@@ -99,14 +99,14 @@ jobs:
           unzip -tq "$APK"
           unzip -tq "$AAB"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$APK"
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > "$RUNNER_TEMP/bilvion-apk-badging.txt"
-          head -15 "$RUNNER_TEMP/bilvion-apk-badging.txt"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" > "$RUNNER_TEMP/lernyva-apk-badging.txt"
+          head -15 "$RUNNER_TEMP/lernyva-apk-badging.txt"
           sha256sum "$APK" "$AAB"
 
       - name: Upload Android build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: bilvion-focus-android-${{ github.sha }}
+          name: lernyva-focus-android-${{ github.sha }}
           if-no-files-found: error
           path: |
             mobile/android/app/build/outputs/apk/debug/*.apk

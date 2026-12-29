@@ -1,4 +1,4 @@
-# BILVION Focus 5.0.0 — Iris / gerçek CPU AI
+# Lernyva 5.0.0 — Iris / gerçek CPU AI
 
 ## Gerçek Android 4.0 girdisi (17 Aralık 2026)
 Emülatör arşivi CRC bütünlüğü sağlam. API 37; sdk_gphone64_x86_64; 1080×2400, 420 dpi. 190/190 ekran; 0 çekim hatası ve 0 yatay belge taşması. Arayüzde ekranlar arası benzer kart yoğunluğu, teknik model kurulum metni ve WebGPU bağımlılığı tespit edildi.

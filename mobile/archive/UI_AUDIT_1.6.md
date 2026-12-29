@@ -1,4 +1,4 @@
-# BILVION Focus 1.6.0 — Android arayüz ve işlev denetimi
+# Lernyva 1.6.0 — Android arayüz ve işlev denetimi
 **16 Aralık 2026**
 
 ## 1.5.0 gerçek cihaz/emülatör kanıtı

@@ -1,7 +1,7 @@
-# Bilvion Technology — Bilvion Focus ürün karşılaştırması (16.0.0)
+# Lernyva — Lernyva ürün karşılaştırması (16.0.0)
 Amaç: başka bir uygulamanın markasını, çizimlerini veya arayüzünü kopyalamak değil; öğrencinin gerçek işini kolaylaştıran işlevleri özgün bir arayüzde birleştirmek. Beş ana sekme ve 24 rota korunur.
 
-| Referans | İncelenen işlev alanı | Bilvion karşılığı / sıradaki iş |
+| Referans | İncelenen işlev alanı | Lernyva karşılığı / sıradaki iş |
 |---|---|---|
 | [Freenotes](https://play.google.com/store/apps/details?id=ai.note.notepad.memo.journal.freenote) | PDF, not, aktif hatırlama, kalem | PDF okuyucu, yer imi, not, kaynak kartı mevcut; kalem ve PDF üstü işaretleme sonraki iş |
 | [Dr Sendrom](https://play.google.com/store/apps/details?id=com.drsendrom.app) | hedef, koçluk, branş ve deneme takibi | sınav rotası, konu kanıtı, çalışma geçmişi ve gerçek net analizi mevcut |
@@ -20,7 +20,7 @@ Amaç: başka bir uygulamanın markasını, çizimlerini veya arayüzünü kopya
 | [Balance](https://play.google.com/store/apps/details?id=com.cetinkaya.time_balance) | Pomodoro odak | yerel timer ve çalışma analizi |
 | [Notion](https://www.notion.com/help/notion-for-mobile) | bağlantılı bilgi ve AI | notlar, PDF kaynakları, plan, bağlamsal AI; uzak doküman eşitleme plan |
 | [StarNote](https://play.google.com/store/apps/details?id=com.onyx.galaxy.global.note) | el yazısı, PDF, tekrar | PDF ve not mevcut; kalem katmanı plan |
-| [Studyflash](https://play.google.com/store/apps/details?id=com.studyflash.ai) | ses/chat, çalışma yolu | Bilvion Asistan dikte ve TTS, takip soruları, yerel rota |
+| [Studyflash](https://play.google.com/store/apps/details?id=com.studyflash.ai) | ses/chat, çalışma yolu | Lernyva Asistan dikte ve TTS, takip soruları, yerel rota |
 | [Turbo AI](https://play.google.com/store/apps/details?id=ai.turbolearn) | ses/video/metni öğrenme materyaline dönüştürme | metin/PDF özet, kart ve prova; uzun ses/video dönüştürme plan |
 | [Taktik](https://play.google.com/store/apps/details?id=com.codenzi.taktik) | çok sınav, plan, analiz | sınav rotası ve gerçek deneme analizi; lisanslı sınav içeriği plan |
 | [Reviser](https://play.google.com/store/apps/details?id=com.por7al.reviser) | aralıklı tekrar ve aktif hatırlama | yolu gelen kartlar, yanlış/boş tekrar ve takip |

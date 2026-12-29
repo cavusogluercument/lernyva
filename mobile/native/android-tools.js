@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const core=globalThis.BilvionToolsCore;
+  const core=globalThis.LernyvaToolsCore;
   const native=globalThis.Capacitor?.getPlatform?.()==='android';
   const plugin=native?globalThis.Capacitor?.Plugins?.FocusTools:null;
   const label=(tr,en)=>L5(tr,en);
@@ -45,7 +45,7 @@
       failed:label('Widget isteği başarısız; başlatıcının Widget’lar menüsünü kullan.','Widget request failed; use the launcher’s Widgets menu.')
     };
     widgetStatus.textContent=!plugin?label('Yerel widget hizmeti bu ortamda kullanılamıyor.','Native widget service is unavailable here.'):
-      widgetError?label('Widget güncellenemedi; uygulamayı yeniden açıp dene.','Widget update failed; reopen BILVION to retry.'):
+      widgetError?label('Widget güncellenemedi; uygulamayı yeniden açıp dene.','Widget update failed; reopen Lernyva to retry.'):
       prefs.widget?(descriptions[pinMessage]||label('Yalnızca bugünkü süre, hedef ve seans sayısı paylaşılır.','Only today’s duration, goal and session count are shared.')):
         label('Kapalı · Ana ekrana çalışma istatistiklerini gösterme.','Off · Do not show study totals on the home screen.');
     widgetToggle.textContent=prefs.widget?label('Kapat','Turn off'):label('Aç','Enable');
@@ -111,11 +111,11 @@
   observer.observe(zoom,{attributes:true,attributeFilter:['disabled']});
   observer.observe(document.getElementById('atlasFocus18'),{attributes:true,attributeFilter:['disabled']});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&reading)setReading(false);});
-  globalThis.BilvionNativeRuntime=Object.freeze({exitReading:()=>reading?setReading(false):false,publish});
+  globalThis.LernyvaNativeRuntime=Object.freeze({exitReading:()=>reading?setReading(false):false,publish});
   const previousRender=render;
   render=function(){previousRender();publish();if(settings.classList.contains('active'))refresh();if(atlas.classList.contains('active'))refreshReader();};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)publish();});
-  let dayKey=BilvionDashboardCore.dateKey(new Date());
-  setInterval(()=>{if(!document.hidden){const current=BilvionDashboardCore.dateKey(new Date());if(current!==dayKey){dayKey=current;publish();}}},60000);
+  let dayKey=LernyvaDashboardCore.dateKey(new Date());
+  setInterval(()=>{if(!document.hidden){const current=LernyvaDashboardCore.dateKey(new Date());if(current!==dayKey){dayKey=current;publish();}}},60000);
   refresh();refreshReader();publish();
 })();

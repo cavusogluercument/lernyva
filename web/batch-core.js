@@ -1,5 +1,5 @@
 'use strict';
-const BILVIONBatch=(()=>{
+const LERNYVABatch=(()=>{
  const limits=Object.freeze({files:150,fileBytes:25*1024*1024,totalBytes:250*1024*1024,resources:500});
  const validHash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
  const fileTitle=name=>String(name||'Ders kaynağı').replace(/\.(pdf|txt)$/i,'').trim().slice(0,120)||'Ders kaynağı';

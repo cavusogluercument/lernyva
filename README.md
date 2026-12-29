@@ -2,9 +2,9 @@
 
 ![Lernyva original mark](web/lernyva-mark.svg)
 
-[![Lernyva QA](https://github.com/cavusogluercument/bilvion-focus/actions/workflows/qa.yml/badge.svg)](https://github.com/cavusogluercument/bilvion-focus/actions/workflows/qa.yml)
+[![Lernyva QA](https://github.com/cavusogluercument/lernyva/actions/workflows/qa.yml/badge.svg)](https://github.com/cavusogluercument/lernyva/actions/workflows/qa.yml)
 
-[![Android build](https://github.com/cavusogluercument/bilvion-focus/actions/workflows/android.yml/badge.svg)](https://github.com/cavusogluercument/bilvion-focus/actions/workflows/android.yml)
+[![Android build](https://github.com/cavusogluercument/lernyva/actions/workflows/android.yml/badge.svg)](https://github.com/cavusogluercument/lernyva/actions/workflows/android.yml)
 
 **Android 17.0.0 preview · Web 34.0.0-rc.1** · [Türkçe kurulum rehberi](README_TR.md)
 
@@ -111,8 +111,8 @@ Only `/api/*` runs the Worker first. Everything else is served as static assets 
 Requirements: Node.js 22.13 or newer (24 LTS recommended). Python 3 is needed for the synthetic browser and SQLite tests.
 
 ```sh
-git clone https://github.com/cavusogluercument/bilvion-focus.git
-cd bilvion-focus
+git clone https://github.com/cavusogluercument/lernyva.git
+cd lernyva
 npm ci
 npm run build-device
 npm test
@@ -135,7 +135,7 @@ The tests use synthetic device events and fixed source answers. A passing run do
 
 The full step-by-step guide (Windows 11 / PowerShell) is in [README_TR.md](README_TR.md). Summary:
 
-1. Create a Cloudflare account (Workers Free and Zero Trust Free) and a **new, empty** D1 database named `bilvion-focus-db`.
+1. Create a Cloudflare account (Workers Free and Zero Trust Free) and a **new, empty** D1 database named `lernyva-db`.
 2. Copy `wrangler.example.jsonc` to `wrangler.jsonc` (git-ignored) and fill in the placeholders:
 
    | Variable | Meaning |
@@ -149,7 +149,7 @@ The full step-by-step guide (Windows 11 / PowerShell) is in [README_TR.md](READM
 
    ```sh
    npx wrangler login
-   npx wrangler d1 migrations apply bilvion-focus-db --remote
+   npx wrangler d1 migrations apply lernyva-db --remote
    npx wrangler deploy
    ```
 

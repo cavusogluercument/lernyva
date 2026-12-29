@@ -1,5 +1,5 @@
 'use strict';
-const BILVIONNexus=(()=>{
+const LERNYVANexus=(()=>{
  const specs=Object.freeze([
   ['core.tasks','Görevler',20000],['core.cards','Hafıza kartları',20000],['core.sessions','Odak seansları',20000],
   ['planner.blocks','Plan blokları',20000],['planner.reviews','Tekrar kayıtları',20000],['learning.mocks','Denemeler',20000],

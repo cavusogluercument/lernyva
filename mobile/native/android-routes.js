@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- const core=globalThis.BilvionRoutesCore,$=id=>document.getElementById(id),tr=(a,b)=>document.documentElement.lang==='en'?b:a;
+ const core=globalThis.LernyvaRoutesCore,$=id=>document.getElementById(id),tr=(a,b)=>document.documentElement.lang==='en'?b:a;
  // The older script bundle references controls by ID even while closed. Keep
  // those references in an inert compatibility container, not in the route DOM.
  const retired=document.createElement('div');retired.id='androidRetiredCompatibility';retired.hidden=true;retired.inert=true;retired.setAttribute('aria-hidden','true');
@@ -51,5 +51,5 @@
  // Preserve old active written practice without exposing it on new installs.
  if(restoreLegacy().includes('viva')){const b=document.createElement('button');b.type='button';b.className='btn';setText(b,'Önceki açık sözlü provaya dön','Resume previous oral practice');b.onclick=()=>navigate('viva');$('vivaVoice').querySelector('.pagehead').after(b);}
  const catalog=()=>[...document.querySelectorAll('.view[data-android-route="public"],.view[data-android-recovery="true"]')].map(n=>n.id);
- globalThis.BilvionAndroidRoutes=Object.freeze({catalog,public:core.all,retired:Object.freeze(retiredIds),resolve:id=>core.resolve(id,restoreLegacy())});
+ globalThis.LernyvaAndroidRoutes=Object.freeze({catalog,public:core.all,retired:Object.freeze(retiredIds),resolve:id=>core.resolve(id,restoreLegacy())});
 })();

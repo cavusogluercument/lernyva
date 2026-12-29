@@ -1,4 +1,4 @@
-# BILVION Focus 2.0.0 — AI ve erişilebilir gezinme (17.12.2026)
+# Lernyva 2.0.0 — AI ve erişilebilir gezinme (17.12.2026)
 - Menü en solda, ardından Bugün / Plan / Kaynaklar / Tekrar. Sol açılır panelin dört satırı değişmedi. İkinci arama veya yeni alt sekme yok.
 - AI çalışma asistanı mevcut coach görünümünü kullanır. Bugün, Plan, Kaynaklar ve PDF okuyucudan bağlamsal erişim. Kaynak özeti, kanıt alıntılı hafıza kartları, süre ve hedef ile kişisel plan taslağı. Kart kaydetme yalnız açık eylemle, çift kayıt önleme.
 - Kullanıcı API anahtarı istemeyen ayrı Cloudflare geçidi; gerçek API anahtarı yalnız sunucuda. İstek sınırı, D1 atomik günlük kota, yapılandırılmış yanıt, kaynak alıntısı, bulut giriş/çıkış moderasyonu, açık onayla çıktı bildirimi. PWA'nın özel uçları değiştirilmez.

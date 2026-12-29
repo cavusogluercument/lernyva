@@ -1,4 +1,4 @@
-# BILVION Focus 1.9.0 — sadeleştirilmiş Android deneyimi (17.12.2026)
+# Lernyva 1.9.0 — sadeleştirilmiş Android deneyimi (17.12.2026)
 
 ## Girdi: gerçek 1.8.0 Android kaydı
 - Kullanıcının ilettiği Android Studio API 37 arşivinde 166/166 ekran görüntüsü, sıfır çekim hatası; ZIP CRC başarılı.

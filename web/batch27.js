@@ -1,5 +1,5 @@
 'use strict';
-const B27=BILVIONBatch;
+const B27=LERNYVABatch;
 let batchFiles27=[],batchSelectedCount27=0,batchPlan27=null,batchReport27=[],batchBusy27='',batchStop27=false,batchEpoch27=0;
 const batchHere27=()=>$('library').classList.contains('active');
 const batchStatus27=s=>$('batchStatus27').textContent=s;
@@ -32,7 +32,7 @@ async function applyBatch27(){let plan=batchPlan27;if(batchBusy27||!plan?.accept
  finally{if(epoch===batchEpoch27){batchBusy27='';batchStop27=false;batchControls27()}}
 }
 $('batchApply27').onclick=applyBatch27;
-$('batchReport27').onclick=()=>{if(!batchReport27.length)return;const lines=['# BILVION toplu kaynak aktarımı · '+day(),'','| Dosya | Boyut | Durum | Açıklama |','|---|---:|---|---|'];const esc=x=>String(x||'').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');for(const r of batchReport27)lines.push('| '+esc(r.name)+' | '+B27.bytes(r.size)+' | '+esc(batchLabels27[r.status])+' | '+esc(r.reason)+' |');download('bilvion-toplu-aktarim-'+day()+'.md',lines.join('\n'),'text/markdown;charset=utf-8')};
+$('batchReport27').onclick=()=>{if(!batchReport27.length)return;const lines=['# Lernyva toplu kaynak aktarımı · '+day(),'','| Dosya | Boyut | Durum | Açıklama |','|---|---:|---|---|'];const esc=x=>String(x||'').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');for(const r of batchReport27)lines.push('| '+esc(r.name)+' | '+B27.bytes(r.size)+' | '+esc(batchLabels27[r.status])+' | '+esc(r.reason)+' |');download('lernyva-toplu-aktarim-'+day()+'.md',lines.join('\n'),'text/markdown;charset=utf-8')};
 const navBeforeBatch27=navigate;navigate=function(view){navBeforeBatch27(view);if(view==='library'&&!batchBusy27){refreshBatchProjects27();batchControls27()}};window.addEventListener('pagehide',()=>{if(batchBusy27)batchStop27=true});
 refreshBatchProjects27();batchControls27();
 const beforeSingleLibrary27=$('libForm').onsubmit;$('libForm').onsubmit=e=>{if(batchBusy27){e.preventDefault();return toast('Önce toplu aktarımı tamamla.')}return beforeSingleLibrary27(e)};

@@ -1,4 +1,4 @@
-# BILVION Focus 3.0.0 — gerçek cihaz girdisi ve geliştirme denetimi
+# Lernyva 3.0.0 — gerçek cihaz girdisi ve geliştirme denetimi
 
 ## 2.2 gerçek Android emülatör arşivi
 Kullanıcı tarafından sağlanan BILVION_2.2_Emulator_20261217_021102.zip bütünlük kontrolünü geçti. Android API 37, sdk_gphone64_x86_64, 1080 × 2400, yoğunluk 420. 190/190 PNG, envanter hatası 0, ölçülen yatay taşma 0. Görüntüler gerçek emülatör ekran tamponundan; tüm olası özellik ve donanım doğrulamalarını temsil etmez.

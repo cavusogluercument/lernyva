@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import '../native/android-dashboard-core.js';
 import '../native/android-tools-core.js';
-const {widgetSnapshot,publisher,zoomStep}=BilvionToolsCore;
+const {widgetSnapshot,publisher,zoomStep}=LernyvaToolsCore;
 const today=new Date(2026,11,16,15,30);
 test('widget exports only current day aggregate and opt-out clears all metrics',()=>{
   const sessions=[{id:'1',day:'2026-12-16',minutes:25,task:'Private task',notes:'Private notes'},
