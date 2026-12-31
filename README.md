@@ -12,6 +12,8 @@ Lernyva is an AI-powered learning and focus environment with a standalone Androi
 
 > **Status:** Android is a local-first preview, without account or API-key requirements. The separate web release candidate retains owner-only sign-in. Android 15.0.1 passed emulator visual QA (100/100 captures); the new 17.0.0 preview adds the complete Lernyva identity, a general assistant, turn-by-turn device speech and optional cloud photo questions; live exam and physical-device checks, production signing and Cloudflare deployment remain pending. See [Release status](#release-status).
 
+Independent contributors: [testing guide](docs/EXTERNAL_TESTING.md) · [contribution guide](CONTRIBUTING.md).
+
 ## Contents
 
 - [Android 17.0.0](#android-1700)

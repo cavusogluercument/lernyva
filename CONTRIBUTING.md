@@ -37,3 +37,7 @@ npm run android:both
 - Local and on-device processing is the default. Anything that sends user data to a cloud service needs explicit user consent.
 - Do not add a second module that duplicates an existing one; extend the existing module.
 - Report security problems privately, see [SECURITY.md](SECURITY.md).
+
+## Independent testing
+
+You can contribute evidence without modifying code. Use the [independent testing guide](docs/EXTERNAL_TESTING.md) for offline startup, timers, PDF workflows, permissions and accessibility. Report the exact preview version and distinguish actual device behavior from emulator or automated results.
